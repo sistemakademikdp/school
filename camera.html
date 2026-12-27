@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0e1f47">
-  <title>Kamera Keamanan CBT</title>
+  <title>Pemeriksaan Kamera Ujian CBT | SMA Dharma Pancasila Medan</title>
   <style>
     :root{--navy:#0e1f47;--navy2:#081532;--gold:#c9a24a;--ink:#17213b;--mut:#64708a;--line:#e2e7f0;--green:#15803d;--red:#b42323;--amber:#a85a0a}
     *{box-sizing:border-box}
@@ -38,7 +38,7 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="brand"><div class="logo">DP</div><div><b>SMA Dharma Pancasila Medan</b><small>Jendela Keamanan Ujian CBT</small></div></div>
+    <div class="brand"><div class="logo">DP</div><div><b>SMA Dharma Pancasila Medan</b><small>Pemeriksaan Kamera Ujian CBT</small></div></div>
     <section class="card">
       <div class="eyebrow">Pemeriksaan sebelum ujian</div>
       <h1 id="title">Aktifkan Kamera untuk CBT</h1>
@@ -175,7 +175,7 @@
       if(track&&track.addEventListener)track.addEventListener('ended',function(){if(!state.running)return;if(state.enforce){state.lostSent=true;sendToApp('CAMERA_LOST',{ujianId:state.examId,attemptToken:state.attemptToken,reason:'Kamera terputus saat ujian berlangsung'});}else failStart('Kamera terputus sebelum ujian dimulai.');});
       loop();setStatus('Kamera aktif. Sedang mengkalibrasi wajah...');
     }catch(e){
-      var msg=e&&e.name==='NotAllowedError'?'Izin kamera ditolak atau diblokir. Izinkan kamera untuk alamat GitHub Pages ini melalui ikon pengaturan situs pada browser, lalu muat ulang halaman kamera.':(e&&e.message?e.message:'Kamera tidak dapat diaktifkan.');
+      var msg=e&&e.name==='NotAllowedError'?'Izin kamera ditolak atau diblokir. Izinkan kamera untuk halaman ini melalui ikon pengaturan situs pada browser, lalu muat ulang halaman kamera.':(e&&e.message?e.message:'Kamera tidak dapat diaktifkan.');
       failStart(msg);
     }
   }

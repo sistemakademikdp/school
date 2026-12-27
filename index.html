@@ -1,16 +1,164 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c9c4e5"><title>Portal Sekolah</title><script src="./config.js"></script>
-<style>
-:root{--lav:#c9c4e5;--ink:#17182a;--mut:#65677a;--blue:#7b75b6;--cream:#fffdf8;--mint:#e6f5e9;--peach:#fff0df;--line:#eceaf2;--shadow:0 16px 42px #28204418}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f3fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:0 24px}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;gap:12px;align-items:center;font-weight:800}.mark{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;color:#6d67a7;font-size:20px}.navlinks{display:flex;gap:24px;align-items:center;font-size:13px;color:#525269}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;background:#22223a;color:#fff;font-weight:700;border:0;cursor:pointer}.btn.light{background:#fff;color:#24233b;border:1px solid var(--line)}.hero{background:var(--lav);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;min-height:450px;box-shadow:var(--shadow)}.hero-copy{padding:60px 54px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#65608d}.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.04;letter-spacing:-.05em;margin:16px 0}.hero p{color:#46445e;max-width:460px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.hero-img{min-height:360px;background:url('./assets/laman-sekolah.webp') center/cover no-repeat}.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.section h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.04em;margin:8px 0}.muted{color:var(--mut)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 20px #29204408}.card h3{margin:10px 0 6px;font-size:18px}.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#f0effb;color:#6d67a7;font-size:20px}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.feature-img{border-radius:22px;min-height:310px;background:url('./assets/tampilan-website.png') center/cover no-repeat}.soft{background:#fff;border-radius:24px;padding:34px}.soft.mint{background:var(--mint)}.soft.peach{background:var(--peach)}.cta{background:#22223a;color:#fff;border-radius:26px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta p{color:#d6d5e5}.footer{padding:32px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}.tag{display:inline-block;border-radius:99px;padding:6px 12px;background:#fff;font-size:11px;font-weight:800;color:#625d94}.hide{display:none!important}@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-copy{padding:38px 28px}.hero-img{min-height:250px}.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.navlinks{display:none}.cta{display:block}}@media(max-width:520px){.cards{grid-template-columns:1fr}.wrap{padding:0 16px}.section{padding:48px 0}.hero{border-radius:20px}.hero-copy{padding:32px 22px}.cta{padding:28px}}
-</style></head><body>
-<header class="wrap"><nav class="nav"><a class="brand" href="#top"><span class="mark">✦</span><span id="brandName">Nama Sekolah</span></a><div class="navlinks"><a href="#profil">Profil</a><a href="#program">Program</a><a href="#fasilitas">Fasilitas</a><a href="#alumni">Alumni</a></div><a class="btn" id="loginBtn" href="#">Login SIAKAD ↗</a></nav></header>
-<main class="wrap" id="top"><section class="hero"><div class="hero-copy"><span class="tag">Pendidikan • Karakter • Masa Depan</span><div class="eyebrow" id="heroEyebrow">Selamat datang di sekolah kami</div><h1 id="heroTitle">Tempat bertumbuh, belajar, dan meraih masa depan.</h1><p id="heroDesc">Lingkungan belajar yang aman, inspiratif, dan mendukung potensi setiap peserta didik.</p><div class="hero-actions"><a class="btn" href="#profil">Jelajahi sekolah</a><a class="btn light" id="alumniBtn" href="#alumni">Form Alumni IKA</a></div></div><div class="hero-img" id="heroImage"></div></section>
-<section class="section" id="profil"><div class="section-head"><div><div class="eyebrow">Tentang kami</div><h2>Belajar dengan tujuan,<br>bertumbuh dengan nilai.</h2></div><p class="muted" id="profileText" style="max-width:460px">Kami percaya setiap anak memiliki potensi untuk berkembang.</p></div><div class="split"><div class="feature-img"></div><div class="soft mint"><div class="eyebrow">Arah pendidikan</div><h2>Visi & Misi</h2><h3>Visi</h3><p id="visionText" class="muted">Mewujudkan generasi berkarakter, cerdas, dan berdaya saing.</p><h3>Misi</h3><p id="missionText" class="muted">Mengembangkan pembelajaran aktif, kreatif, dan berpusat pada peserta didik.</p></div></div></section>
-<section class="section" id="program"><div class="section-head"><div><div class="eyebrow">Pengalaman belajar</div><h2>Program unggulan</h2></div><p class="muted">Ruang untuk mengeksplorasi minat dan kemampuan.</p></div><div class="cards" id="programCards"><article class="card"><span class="icon">✦</span><h3>Akademik</h3><p class="muted">Pembelajaran yang bermakna dan terarah.</p></article><article class="card"><span class="icon">◎</span><h3>Pengembangan diri</h3><p class="muted">Kegiatan untuk mengembangkan bakat dan karakter.</p></article><article class="card"><span class="icon">⌂</span><h3>Komunitas</h3><p class="muted">Kolaborasi sekolah, keluarga, dan masyarakat.</p></article></div></section>
-<section class="section" id="fasilitas"><div class="soft peach"><div class="eyebrow">Lingkungan sekolah</div><h2>Ruang aman untuk tumbuh dan berkarya.</h2><p class="muted" id="facilityText">Fasilitas pembelajaran yang mendukung pengalaman belajar peserta didik.</p></div></section>
-<section class="section" id="galeri"><div class="section-head"><div><div class="eyebrow">Dokumentasi</div><h2>Galeri kegiatan sekolah</h2></div></div><div class="cards" id="galleryCards"></div></section><section class="section" id="alumni"><div class="cta"><div><div class="eyebrow" style="color:#c9c4e5">Ikatan Alumni</div><h2>Terhubung kembali melalui IKA.</h2><p>Isi data alumni untuk memperkuat jejaring dan kontribusi lintas angkatan.</p></div><a class="btn" id="alumniFormBtn" href="#">Isi Form Alumni ↗</a></div></section></main>
-<footer class="wrap footer"><div id="footerName">Nama Sekolah</div><div id="footerAddress">Alamat sekolah</div><div><a id="adminLink" href="#">Admin website</a> · <a id="ikaLink" href="#">Pendataan alumni</a></div><div>© <span id="year"></span> • Portal resmi sekolah</div></footer>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102a56">
+  <meta name="description" content="Website resmi SMA Dharma Pancasila Medan. Informasi sekolah, layanan SIAKAD, e-learning, CBT, dan pendataan alumni.">
+  <title>SMA Dharma Pancasila Medan</title>
+  <script src="./config.js"></script>
+  <style>
+    :root{--navy:#102a56;--navy2:#0a1d3e;--gold:#d9b45d;--gold2:#f4e8c6;--ink:#18243a;--muted:#69758a;--bg:#f5f7fb;--line:#e5eaf2;--white:#fff;--shadow:0 20px 55px rgba(12,31,65,.11)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,var(--gold),#f2dfa8);color:var(--navy);font-weight:900;font-family:Georgia,serif;font-size:21px;box-shadow:0 7px 18px #b58d3833}.brand-copy{min-width:0}.brand-copy strong{display:block;color:var(--navy);font-size:14px;line-height:1.25}.brand-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.navlinks{display:flex;align-items:center;gap:25px;color:#526078;font-size:13px;font-weight:650}.navlinks a:hover{color:var(--navy)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:12px;background:var(--navy);color:white;font-weight:750;font-size:13px;border:1px solid var(--navy);box-shadow:0 8px 18px #0d285522;transition:.18s}.btn:hover{transform:translateY(-1px);background:#1b3b70}.btn.secondary{background:white;color:var(--navy);border-color:#d7deea;box-shadow:none}.btn.gold{background:var(--gold);color:#2b2517;border-color:var(--gold);box-shadow:none}.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;margin:28px auto 0;border-radius:30px;background:radial-gradient(circle at 82% 15%,#335483 0,transparent 31%),linear-gradient(120deg,var(--navy2),var(--navy) 60%,#1c3b69);color:white;min-height:430px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;width:540px;height:540px;border:1px solid #ffffff20;border-radius:50%;right:-105px;top:-210px;box-shadow:0 0 0 40px #ffffff08,0 0 0 95px #ffffff06}.hero-copy{position:relative;z-index:1;padding:58px 56px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:850;color:var(--gold)}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5vw,60px);line-height:1.06;letter-spacing:-.035em;margin:17px 0 18px;max-width:650px}.hero p{max-width:590px;color:#d5deef;font-size:16px;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero-meta{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;padding:34px}.seal{width:min(280px,100%);aspect-ratio:1;border:1px solid #ffffff3b;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle,#ffffff12,#ffffff05 65%);box-shadow:0 0 0 18px #ffffff08,0 0 0 42px #ffffff05}.seal b{font-family:Georgia,serif;font-size:72px;line-height:1;color:var(--gold)}.seal span{margin-top:13px;color:#edf2fa;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.seal small{color:#b9c8df;margin-top:7px;font-size:11px}
+    .section{padding:72px 0}.section-head{max-width:720px;margin-bottom:28px}.section-head .eyebrow{color:#9a7628}.section h2{font-family:Georgia,"Times New Roman",serif;color:var(--navy);font-size:clamp(29px,3.5vw,42px);line-height:1.12;letter-spacing:-.025em;margin:8px 0 12px}.section-head p{margin:0;color:var(--muted)}.about-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 8px 25px #102a5608}.panel p{color:var(--muted);margin:0}.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fact{border-radius:16px;background:#f5f7fb;padding:17px}.fact small{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}.fact strong{display:block;color:var(--navy);font-size:17px;margin-top:5px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}.feature .num{font-family:Georgia,serif;color:#a17b2b;font-size:32px;font-weight:700}.feature h3{color:var(--navy);font-size:14px;margin:5px 0}.feature p{color:var(--muted);font-size:12px;margin:0}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{padding:25px;background:white;border:1px solid var(--line);border-radius:20px}.service .symbol{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--gold2);color:#74581e;font-weight:900;font-size:18px}.service h3{font-size:17px;color:var(--navy);margin:14px 0 5px}.service p{font-size:13px;color:var(--muted);margin:0}.contact{background:linear-gradient(110deg,#f8f1de,#fff);border:1px solid #eadcb8;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.contact h2{margin:7px 0 10px}.contact p{color:var(--muted);margin:0}.contact-details{display:grid;gap:9px;color:#40506a;font-size:13px}.contact-details a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}.contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footer-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:var(--navy)}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a:hover{color:var(--navy)}#loadNotice{display:none;margin:0 auto 15px;padding:9px 12px;border-radius:10px;background:#fff2d6;color:#755418;font-size:12px}#configError{display:none;margin:18px auto;padding:14px;border:1px solid #e9c8c8;background:#fff1f1;color:#8f2525;border-radius:12px;font-size:13px}
+    @media(max-width:850px){.navlinks{display:none}.menu-toggle{display:inline-flex}.navlinks.open{display:flex;position:absolute;top:70px;left:20px;right:20px;background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start;gap:16px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:45px 35px 20px}.hero-meta{padding:24px 24px 42px}.seal{width:190px}.seal b{font-size:54px}.about-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{height:68px}.brand-mark{width:40px;height:40px}.brand-copy strong{font-size:12px}.topbar .btn{padding:10px 11px;font-size:11px}.hero{margin-top:16px;border-radius:22px}.hero-copy{padding:35px 23px 14px}.hero h1{font-size:40px}.hero p{font-size:14px}.hero-meta{padding:22px 22px 34px}.seal{width:160px}.section{padding:52px 0}.panel{padding:21px}.fact-grid{grid-template-columns:1fr 1fr}.feature-grid{gap:9px}.feature{padding:16px}.feature .num{font-size:27px}.service-grid{grid-template-columns:1fr}.contact{padding:24px}.footer-top{display:block}.footer-links{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#beranda" aria-label="SMA Dharma Pancasila Medan">
+        <span class="brand-mark">DP</span>
+        <span class="brand-copy"><strong id="brandName">SMA Dharma Pancasila Medan</strong><small>Website Sekolah</small></span>
+      </a>
+      <nav class="navlinks" id="navLinks" aria-label="Navigasi utama">
+        <a href="#profil">Profil</a><a href="#identitas">Identitas</a><a href="#fasilitas">Fasilitas</a><a href="#kontak">Kontak</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:9px">
+        <a class="btn" id="loginBtn" href="#konfigurasi">Masuk SIAKAD <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="beranda">
+    <div id="konfigurasi"><div id="configError"></div></div><div id="loadNotice" style="display:none;margin:0 auto 15px;padding:10px 13px;border-radius:10px;background:#fff2d6;color:#755418;font-size:12px">Konten terbaru belum dapat dimuat dari server. Informasi dasar sekolah dan tautan layanan tetap tersedia.</div>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow" id="heroEyebrow">Sekolah Menengah Atas Swasta • Medan</div>
+        <h1 id="heroTitle">SMA Dharma Pancasila Medan</h1>
+        <p id="heroDesc">Satuan pendidikan menengah atas swasta di bawah naungan Yayasan Dharma Pancasila, berlokasi di Medan Selayang, Kota Medan.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#profil">Kenali Sekolah</a>
+          <a class="btn secondary" id="officialSiteBtn" href="https://www.dharmapancasila.sch.id/" target="_blank" rel="noopener">Situs Sekolah ↗</a>
+        </div>
+      </div>
+      <div class="hero-meta"><div class="seal"><b>DP</b><span id="sealName">Dharma Pancasila</span><small>Medan • Sumatera Utara</small></div></div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="section-head"><div class="eyebrow">Tentang sekolah</div><h2>Mengenal SMA Dharma Pancasila Medan</h2><p id="profileText">SMAS Dharma Pancasila merupakan satuan pendidikan jenjang SMA berstatus swasta yang berada di bawah naungan Yayasan Dharma Pancasila.</p></div>
+      <div class="about-grid">
+        <article class="panel"><div class="eyebrow">Profil singkat</div><h2 style="font-size:28px">Pendidikan menengah atas di Medan Selayang</h2><p id="profileDetail">Sekolah tercatat dalam data pendidikan nasional dengan identitas NPSN 10210717. SK pendirian tercatat pada 1 Desember 1986.</p></article>
+        <div class="panel" id="identitas"><div class="eyebrow">Identitas satuan pendidikan</div><div class="fact-grid" style="margin-top:15px">
+          <div class="fact"><small>NPSN</small><strong id="npsn">10210717</strong></div>
+          <div class="fact"><small>Akreditasi</small><strong id="akreditasi">A</strong></div>
+          <div class="fact"><small>Status</small><strong id="statusSekolah">Swasta</strong></div>
+          <div class="fact"><small>Tahun SK pendirian</small><strong id="tahunBerdiri">1986</strong></div>
+          <div class="fact" style="grid-column:1/-1"><small>Naungan</small><strong id="naungan">Yayasan Dharma Pancasila</strong></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="fasilitas" style="padding-top:0">
+      <div class="section-head"><div class="eyebrow">Sarana dan prasarana</div><h2>Lingkungan pendukung pembelajaran</h2><p id="facilityText">Data profil satuan pendidikan pada portal Kemendikdasmen mencatat sarana sekolah sebagai berikut.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="num" id="jumlahRuangKelas">15</div><h3>Ruang kelas</h3><p>Ruang pembelajaran tercatat</p></article>
+        <article class="feature"><div class="num" id="jumlahLaboratorium">7</div><h3>Laboratorium</h3><p>Laboratorium tercatat</p></article>
+        <article class="feature"><div class="num" id="jumlahPerpustakaan">1</div><h3>Perpustakaan</h3><p>Perpustakaan tercatat</p></article>
+        <article class="feature"><div class="num" id="luasLahan">34.185 m²</div><h3>Luas lahan</h3><p>Luas lahan pada data sekolah</p></article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-head"><div class="eyebrow">Layanan digital</div><h2>Akses layanan sekolah dalam satu tempat</h2><p>Gunakan layanan sesuai akun dan kebutuhan masing-masing.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="symbol">▦</div><h3>SIAKAD dan E-Learning</h3><p>Portal akademik untuk pengguna sekolah, termasuk pengelolaan pembelajaran, data akademik, absensi, dan nilai.</p><p style="margin-top:15px"><a id="serviceLogin" href="#konfigurasi" style="font-weight:800;color:var(--navy)">Masuk ke SIAKAD ↗</a></p></article>
+        <article class="service"><div class="symbol">✓</div><h3>Ujian berbasis CBT</h3><p>Layanan ujian digital terintegrasi dengan sistem pembelajaran sekolah.</p><p style="margin-top:15px"><a id="cbtLink" href="#konfigurasi" style="font-weight:800;color:var(--navy)">Masuk ke ujian CBT ↗</a></p></article>
+        <article class="service"><div class="symbol">◎</div><h3>Ikatan Alumni</h3><p>Formulir pendataan untuk menghubungkan kembali alumni lintas angkatan.</p><p style="margin-top:15px"><a id="alumniBtn" href="#konfigurasi" style="font-weight:800;color:var(--navy)">Form Alumni IKA ↗</a></p></article>
+      </div>
+    </section>
+
+    <section class="section" id="kontak" style="padding-top:0">
+      <div class="contact">
+        <div><div class="eyebrow">Hubungi sekolah</div><h2 style="font-size:34px">SMA Dharma Pancasila Medan</h2><p>Informasi dan kontak sekolah berdasarkan laman resmi sekolah serta referensi data pendidikan pemerintah.</p><div class="contact-actions"><a class="btn" id="contactOfficial" href="https://www.dharmapancasila.sch.id/" target="_blank" rel="noopener">Kunjungi Situs Resmi ↗</a><a class="btn secondary" id="alumniFormBtn" href="#konfigurasi">Pendataan Alumni</a></div></div>
+        <div class="contact-details">
+          <div><strong>Alamat</strong><br><span id="footerAddress">Jl. Dr. Mansyur No. 71-C, Medan Selayang, Kota Medan, Sumatera Utara</span></div>
+          <div><strong>Telepon</strong><br><a id="phoneLink" href="tel:+62618223249">(061) 8223249</a></div>
+          <div><strong>Email</strong><br><a id="emailLink" href="mailto:smadharmapancasilamedan@gmail.com">smadharmapancasilamedan@gmail.com</a></div>
+          <div><strong>Website</strong><br><a id="websiteText" href="https://www.dharmapancasila.sch.id/" target="_blank" rel="noopener">www.dharmapancasila.sch.id</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><div class="footer-top"><div><strong id="footerName">SMA Dharma Pancasila Medan</strong><div id="footerNote">Website sekolah • Medan, Sumatera Utara</div></div><div class="footer-links"><a id="adminLink" href="#konfigurasi">Admin Website</a><a id="ikaLink" href="#konfigurasi">Pendataan Alumni</a><a id="footerOfficial" href="https://www.dharmapancasila.sch.id/" target="_blank" rel="noopener">Situs Resmi</a></div></div><div style="margin-top:15px">© <span id="year"></span> SMA Dharma Pancasila Medan</div></footer>
+
 <script>
-(function(){const cfg=window.SCHOOL_CONFIG||{};const base=(cfg.APP_SCRIPT_URL||'').replace(/\/$/,'');const set=(id,v)=>{if(v)document.getElementById(id).textContent=v};document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('loginBtn').href=base+'/exec';document.getElementById('alumniBtn').href=base+'/exec?page=alumni';document.getElementById('alumniFormBtn').href=base+'/exec?page=alumni';document.getElementById('adminLink').href=base+'/exec?page=site-admin';document.getElementById('ikaLink').href=base+'/exec?page=alumni';
-if(base){const s=document.createElement('script');s.src=base+'/exec?api=website.public&callback=__schoolContent';document.head.appendChild(s)}window.__schoolContent=function(d){d=d||{};set('brandName',d.namaSekolah);set('footerName',d.namaSekolah);set('footerAddress',d.alamat);set('heroTitle',d.heroJudul);set('heroDesc',d.heroDeskripsi);set('profileText',d.profil);set('visionText',d.visi);set('missionText',d.misi);set('facilityText',d.fasilitas);if(d.heroFoto)document.getElementById('heroImage').style.backgroundImage='url("'+String(d.heroFoto).replace(/["\\]/g,'')+'")';if(d.warnaUtama)document.documentElement.style.setProperty('--lav',d.warnaUtama);if(d.warnaAksen)document.documentElement.style.setProperty('--blue',d.warnaAksen);if(d.program){const items=String(d.program).split(/\n+/).filter(Boolean);document.getElementById('programCards').innerHTML=items.map((x)=>'<article class="card"><span class="icon">✦</span><h3>'+esc(x)+'</h3><p class="muted">Program pengembangan potensi peserta didik.</p></article>').join('')}if(d.galeri){const urls=String(d.galeri).split(/\n+/).filter(x=>/^https:\/\//i.test(x.trim()));document.getElementById('galleryCards').innerHTML=urls.map(x=>'<article class="card" style="padding:8px"><img src="'+esc(x.trim())+'" alt="Kegiatan sekolah" style="width:100%;height:190px;object-fit:cover;border-radius:14px"></article>').join('')}};function esc(x){return String(x||'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}})();
-</script></body></html>
+(function(){
+  'use strict';
+  var DEFAULTS={
+    namaSekolah:'SMA Dharma Pancasila Medan',
+    tagline:'Sekolah Menengah Atas Swasta • Medan',
+    heroJudul:'SMA Dharma Pancasila Medan',
+    heroDeskripsi:'Satuan pendidikan menengah atas swasta di bawah naungan Yayasan Dharma Pancasila, berlokasi di Medan Selayang, Kota Medan.',
+    profil:'SMAS Dharma Pancasila merupakan satuan pendidikan jenjang SMA berstatus swasta yang berada di bawah naungan Yayasan Dharma Pancasila.',
+    profilDetail:'Sekolah tercatat dalam data pendidikan nasional dengan identitas NPSN 10210717. SK pendirian tercatat pada 1 Desember 1986.',
+    npsn:'10210717',akreditasi:'A',statusSekolah:'Swasta',naungan:'Yayasan Dharma Pancasila',tahunBerdiri:'1986',
+    alamat:'Jl. Dr. Mansyur No. 71-C, Medan Selayang, Kota Medan, Sumatera Utara',
+    kontak:'(061) 8223249',email:'smadharmapancasilamedan@gmail.com',
+    websiteSekolah:'https://www.dharmapancasila.sch.id/',
+    jumlahRuangKelas:'15',jumlahLaboratorium:'7',jumlahPerpustakaan:'1',luasLahan:'34.185 m²',
+    fasilitas:'Data profil satuan pendidikan pada portal Kemendikdasmen mencatat sarana sekolah sebagai berikut.'
+  };
+  function normalizeExecUrl(value){
+    var raw=String(value||'').trim();
+    if(!raw)return '';
+    raw=raw.split('#')[0].split('?')[0].replace(/\/+$/,'');
+    raw=raw.replace(/(?:\/exec)+$/i,'');
+    var match=raw.match(/^https:\/\/script\.google\.com\/macros\/s\/[^/]+$/i);
+    return match?raw+'/exec':'';
+  }
+  function byId(id){return document.getElementById(id)}
+  function setText(id,value){var el=byId(id);if(el&&value!==undefined&&value!==null&&String(value).trim()!=='')el.textContent=String(value)}
+  function safeWebUrl(value){try{var u=new URL(String(value||''));return u.protocol==='https:'?u.href:''}catch(e){return ''}}
+  function setHref(id,url){var el=byId(id);if(el&&url)el.href=url}
+  var cfg=window.SCHOOL_CONFIG||{};
+  var appUrl=normalizeExecUrl(cfg.APP_SCRIPT_URL);
+  var year=byId('year');if(year)year.textContent=new Date().getFullYear();
+  var loginUrl=appUrl;
+  var alumniUrl=appUrl?appUrl+'?page=alumni':'';
+  var adminUrl=appUrl?appUrl+'?page=site-admin':'';
+  setHref('loginBtn',loginUrl);setHref('serviceLogin',loginUrl);setHref('cbtLink',loginUrl);
+  setHref('alumniBtn',alumniUrl);setHref('alumniFormBtn',alumniUrl);setHref('ikaLink',alumniUrl);setHref('adminLink',adminUrl);
+  if(!appUrl){var error=byId('configError');error.style.display='block';error.id='configError';error.textContent='Tautan aplikasi belum dikonfigurasi. Periksa file config.js pada paket website dan isi APP_SCRIPT_URL dengan URL Web App Google Apps Script yang berakhiran /exec.';}
+  function render(data){
+    var d=Object.assign({},DEFAULTS,data||{});
+    setText('brandName',d.namaSekolah);setText('footerName',d.namaSekolah);setText('sealName',d.namaSekolah||'Dharma Pancasila');
+    setText('heroEyebrow',d.tagline);setText('heroTitle',d.heroJudul);setText('heroDesc',d.heroDeskripsi);
+    setText('profileText',d.profil);setText('profileDetail',d.profilDetail);setText('npsn',d.npsn);setText('akreditasi',d.akreditasi);setText('statusSekolah',d.statusSekolah);setText('naungan',d.naungan);setText('tahunBerdiri',d.tahunBerdiri);
+    setText('facilityText',d.fasilitas);setText('jumlahRuangKelas',d.jumlahRuangKelas);setText('jumlahLaboratorium',d.jumlahLaboratorium);setText('jumlahPerpustakaan',d.jumlahPerpustakaan);setText('luasLahan',d.luasLahan);
+    setText('footerAddress',d.alamat);setText('footerNote','Website sekolah • '+(d.alamat||'Medan, Sumatera Utara'));
+    var phone=String(d.kontak||'').trim();var cleanPhone=phone.replace(/[^0-9+]/g,'');if(phone){setText('phoneLink',phone);setHref('phoneLink','tel:'+cleanPhone)}
+    var email=String(d.email||'').trim();if(email){setText('emailLink',email);setHref('emailLink','mailto:'+email)}
+    var official=safeWebUrl(d.websiteSekolah)||'https://www.dharmapancasila.sch.id/';
+    ['officialSiteBtn','contactOfficial','websiteText','footerOfficial'].forEach(function(id){setHref(id,official)});
+    setText('websiteText',official.replace(/^https:\/\//,'').replace(/\/$/,''));
+  }
+  window.__schoolContent=function(data){render(data)};
+  render(DEFAULTS);
+  var menu=byId('menuToggle'),nav=byId('navLinks');if(menu&&nav)menu.addEventListener('click',function(){nav.classList.toggle('open')});
+  if(appUrl){
+    var script=document.createElement('script');
+    script.src=appUrl+'?api=website.public&callback=__schoolContent';
+    script.async=true;
+    script.onerror=function(){var n=byId('loadNotice');if(n)n.style.display='block'};
+    document.head.appendChild(script);
+  }
+})();
+</script>
+</body>
+</html>
