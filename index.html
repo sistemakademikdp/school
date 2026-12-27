@@ -71,7 +71,7 @@ function normalizeExecUrl(value){let raw=String(value||'').trim();if(!raw)return
 function safeHttps(value){try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:''}catch(e){return''}}
 function el(id){return document.getElementById(id)}function setText(id,v){const n=el(id);if(n&&v!==undefined&&v!==null&&String(v).trim()!=='')n.textContent=String(v)}function setLink(id,url){const n=el(id);if(n&&url)n.href=url}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const cfg=window.SCHOOL_CONFIG||{},appUrl=normalizeExecUrl(cfg.APP_SCRIPT_URL);const loginUrl=appUrl,alumniUrl=appUrl?appUrl+'?page=alumni':'',adminUrl=appUrl?appUrl+'?page=site-admin':'';el('year').textContent=new Date().getFullYear();
+const cfg=window.SCHOOL_CONFIG||{},appUrl=normalizeExecUrl(cfg.APP_SCRIPT_URL);const loginUrl=appUrl?new URL('./cbt.html',window.location.href).href:'',alumniUrl=appUrl?appUrl+'?page=alumni':'',adminUrl=appUrl?appUrl+'?page=site-admin':'';el('year').textContent=new Date().getFullYear();
 ['loginBtn','heroLogin','ctaLogin','serviceLogin'].forEach(id=>setLink(id,loginUrl));['alumniBtn','alumniLink'].forEach(id=>setLink(id,alumniUrl));el('adminLink').href=adminUrl;
 if(!appUrl){el('configError').style.display='block';el('configError').textContent='Layanan aplikasi belum dikonfigurasi. Periksa APP_SCRIPT_URL pada file config.js.'}
 function setImage(id,wrapId,url,alt){const img=el(id),wrap=el(wrapId),safe=safeHttps(url);if(safe){img.src=safe;img.alt=alt||'';img.hidden=false;if(wrap)wrap.classList.add('has-image')}else{img.removeAttribute('src');img.hidden=true;if(wrap)wrap.classList.remove('has-image')}}

@@ -433,6 +433,13 @@
       return;
     }
     if(!appWindow || event.source!==appWindow)return;
+    if(d.type==='SCHOOL_LOGOUT'){
+      // Logout hanya diterima dari frame Apps Script yang sudah menyelesaikan handshake.
+      // Kembali ke laman publik sekolah, bukan menampilkan form login di dalam iframe.
+      try{window.location.replace(new URL('./index.html?logout=1',window.location.href).href);}
+      catch(e){window.location.href='./index.html';}
+      return;
+    }
     if(d.type==='EXAM_FULLSCREEN_REQUEST'){
       examFullscreenSession={requestId:String(d.requestId||''),nonce:String(d.nonce||'')};
       if(!examFullscreenSession.requestId || !examFullscreenSession.nonce){sendFullscreenStatus(false,'Identitas permintaan fullscreen tidak valid.');examFullscreenSession=null;return;}
