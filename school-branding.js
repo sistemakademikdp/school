@@ -1,0 +1,10 @@
+(function(){
+  'use strict';
+  var cfg=window.SCHOOL_CONFIG||{};
+  function appUrl(value){var raw=String(value||'').trim().split('#')[0].split('?')[0].replace(/\/+$/,'').replace(/(?:\/exec)+$/i,'');return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+$/i.test(raw)?raw+'/exec':''}
+  function candidates(value){var raw=String(value||'').trim(),out=[],id='';if(!raw)return out;try{var u=new URL(raw);if(u.protocol!=='https:')return out;if(/(^|\.)drive\.google\.com$/i.test(u.hostname)){id=u.searchParams.get('id')||'';var m=u.pathname.match(/\/(?:file\/d|d)\/([^/]+)/);if(!id&&m)id=m[1]}if(id){out.push('https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w512');out.push('https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w512');out.push('https://drive.google.com/uc?export=view&id='+encodeURIComponent(id))}out.push(u.href)}catch(e){}return Array.from(new Set(out))}
+  function apply(data){var urls=candidates(data&&data.logo),link=document.getElementById('schoolFavicon');if(!link){link=document.createElement('link');link.id='schoolFavicon';link.rel='icon';document.head.appendChild(link)}if(urls.length)link.href=urls[0];else link.removeAttribute('href');document.querySelectorAll('[data-school-brandmark]').forEach(function(box){var img=box.querySelector('.brand-logo-image'),fallback=box.querySelector('.brand-fallback');if(!img)return;function tryAt(i){if(i>=urls.length){img.hidden=true;img.removeAttribute('src');if(fallback)fallback.hidden=false;return}img.onload=function(){img.hidden=false;if(fallback)fallback.hidden=true};img.onerror=function(){tryAt(i+1)};img.src=urls[i]}if(urls.length)tryAt(0);else{img.hidden=true;img.removeAttribute('src');if(fallback)fallback.hidden=false}})}
+  var endpoint=appUrl(cfg.APP_SCRIPT_URL);if(!endpoint)return;
+  var callback='__applySharedSchoolBranding';window[callback]=apply;
+  var script=document.createElement('script');script.src=endpoint+'?api=website.public&callback='+callback;script.async=true;script.onerror=function(){/* fallback initials remain visible */};document.head.appendChild(script);
+})();
