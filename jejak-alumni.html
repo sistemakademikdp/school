@@ -12,6 +12,28 @@
 .grid{display:grid;grid-template-columns:1fr;gap:16px}.person{display:grid;grid-template-columns:minmax(220px,275px) minmax(0,1fr);gap:clamp(18px,3vw,30px);align-items:stretch;background:#fff;border:1px solid #e8e4ef;border-radius:20px;padding:17px;min-width:0;overflow:hidden;box-shadow:0 10px 28px #29243e0d}.person-photo{position:relative;min-height:300px;overflow:hidden;border-radius:14px;background:linear-gradient(140deg,#e8e4f2,#f6edcf);}.person-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#625a7a;font:800 clamp(54px,8vw,82px) 'Manrope',sans-serif;background:radial-gradient(circle at 25% 15%,#fff,#e5e0ef 68%)}.person-main{min-width:0;display:flex;flex-direction:column;padding:5px 7px 5px 0}.person-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.person h3{font:800 clamp(19px,2vw,25px)/1.2 'Manrope',sans-serif;margin:0 0 5px;color:#292537}.meta{font-size:12px;color:var(--muted)}.profile-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.pill{display:inline-flex;padding:5px 10px;border-radius:99px;background:#f5f1df;font-size:10px;font-weight:900;color:#68531b}.pill.purple{background:#eeeaf6;color:#4f466b}.profile-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:19px}.subhead{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#746d87;margin-bottom:9px}.edu{border-left:2px solid #c9bfdc;padding:0 0 11px 11px;margin-left:4px}.edu:last-child{padding-bottom:0}.edu b{display:block;font-size:12px;color:#302d3c}.edu small{font-size:11px;color:var(--muted)}.job{background:#f6f4fa;border:1px solid #efedf4;border-radius:11px;padding:10px 12px;font-size:12px;margin-bottom:8px}.job b{display:block;color:#302d3c}.message-box{grid-column:1/-1;background:#f8f6fb;border:1px solid #ece8f3;border-radius:13px;padding:13px 15px;margin-top:1px}.message-box p{margin:0;color:#555160;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.person-footer{border-top:1px solid var(--line);margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.empty,.loading,.error{background:#fff;border:1px solid #e8e4ef;border-radius:18px;padding:28px;text-align:center;color:var(--muted)}.btn{display:inline-block;padding:11px 16px;background:#282438;color:#fff;text-decoration:none;border-radius:11px;font-size:12px;font-weight:900}.foot{text-align:center;padding:30px 0;color:#676473;font-size:11px}
 @media(max-width:760px){.wrap{width:calc(100% - 22px)}.person{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px}.person-photo{min-height:0;aspect-ratio:16/9}.person-main{padding:2px 3px 4px}.profile-content{grid-template-columns:minmax(0,1fr);gap:15px}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{max-width:none}.hero{border-radius:19px}.person-footer{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Kartu alumni ringkas dengan tab riwayat dan fokus foto yang dapat diatur admin */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.person{grid-template-columns:132px minmax(0,1fr);gap:15px;padding:13px;border-radius:17px;box-shadow:0 8px 22px #29243e0a;min-height:220px}
+.person-photo{min-height:190px;height:100%;border-radius:12px;align-self:stretch}
+.person-photo img{object-fit:var(--alumni-fit,cover);object-position:var(--alumni-x,50%) var(--alumni-y,50%)}
+.person-main{padding:3px 2px 2px 0;min-height:0}
+.person h3{font-size:clamp(16px,1.4vw,20px)}
+.profile-tags{margin-top:7px}
+.journey-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 9px;padding-bottom:8px;border-bottom:1px solid #eeeaf4}
+.journey-tab{border:1px solid #e6e1ee;background:#f8f7fb;color:#5e586d;padding:7px 10px;border-radius:9px;font:800 10px 'Manrope',sans-serif;cursor:pointer}
+.journey-tab[aria-selected="true"]{background:#292536;color:#fff;border-color:#292536}
+.journey-panel{min-height:74px;max-height:145px;overflow:auto;padding:2px 3px 5px 0}
+.journey-panel[hidden]{display:none}
+.edu{padding-bottom:7px;margin-bottom:6px}.edu b{font-size:11px}.edu small{font-size:10px}
+.job{padding:8px 10px;font-size:11px;margin-bottom:6px}.job b{font-size:11px}
+.message-box{padding:10px 12px;margin:0;background:#faf9fc}.message-box p{font-size:12px;line-height:1.5}
+.person-footer{padding-top:8px;font-size:10px}.person-footer .meta{font-size:10px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.person{max-width:850px;width:100%;margin-inline:auto;grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 18px)}.grid{grid-template-columns:minmax(0,1fr);gap:11px}.person{grid-template-columns:98px minmax(0,1fr);gap:11px;padding:10px;border-radius:14px;min-height:0}.person-photo{min-height:145px;height:145px;aspect-ratio:auto}.person-main{padding:1px 0}.person h3{font-size:15px}.meta{font-size:10px}.profile-tags{gap:5px;margin-top:6px}.pill{font-size:9px;padding:4px 7px}.journey-tabs{gap:4px;margin:9px 0 7px}.journey-tab{font-size:9px;padding:6px 7px}.journey-panel{max-height:132px;min-height:62px}.person-footer{display:none}.hero{padding:21px 18px}.hero h1{font-size:32px}.toolbar{gap:10px}}
+@media(max-width:360px){.person{grid-template-columns:84px minmax(0,1fr);gap:9px}.person-photo{height:126px;min-height:126px}.journey-tab{padding:5px 6px}}
+
 </style>
 </head>
 <body>
@@ -29,26 +51,31 @@
   const cfg=window.SCHOOL_CONFIG||{};let appUrl=String(cfg.APP_SCRIPT_URL||'').trim().replace(/\/+$/,'');if(appUrl&&!/\/exec$/i.test(appUrl))appUrl+='/exec';
   const content=document.getElementById('content'),search=document.getElementById('search');let records=[];
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function focusPercent(v,fallback){const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(100,n)):fallback;}
   function eduList(items){if(!Array.isArray(items)||!items.length)return '<div class="meta">Riwayat pendidikan belum dibagikan.</div>';return items.map(x=>{const year=x.yearEnd||x.year||'';const state=String(x.status||'').toLowerCase();const label=state==='ongoing'?' · Masih kuliah':(year?' · Lulus '+esc(year):(state==='graduated'?' · Sudah lulus':''));return '<div class="edu"><b>'+esc(x.level||'Pendidikan')+' • '+esc(x.major||'Program studi')+'</b><small>'+esc(x.campus||'')+label+'</small></div>'}).join('')}
   function safePhotoUrl(v){try{const u=new URL(String(v||''));return u.protocol==='https:'?u.href:''}catch(e){return ''}}
   function render(){
     const q=search.value.trim().toLowerCase();
-    const list=records.filter(x=>[x.nama,x.angkatan,x.tahunLulus,x.kelasSMA,x.pekerjaan,x.instansi,x.jabatan,x.bidang,x.domisili,x.pesan,x.kontribusi].concat((x.pendidikan||[]).flatMap(e=>[e.level,e.campus,e.major,e.yearEnd,e.year])).concat((x.pekerjaanRiwayat||[]).flatMap(e=>[e.activity,e.employer,e.position,e.field,e.yearStart,e.yearEnd])).join(' ').toLowerCase().includes(q));
+    const list=records.filter(x=>[x.nama,x.angkatan,x.tahunLulus,x.kelasSMA,x.pekerjaan,x.instansi,x.jabatan,x.bidang,x.domisili,x.pesan,x.kontribusi].concat((x.pendidikan||[]).flatMap(e=>[e.level,e.campus,e.major,e.yearEnd,e.year,e.status])).concat((x.pekerjaanRiwayat||[]).flatMap(e=>[e.activity,e.employer,e.position,e.field,e.yearStart,e.yearEnd])).join(' ').toLowerCase().includes(q));
     document.getElementById('total').textContent=records.length;
     if(!list.length){content.className='empty';content.innerHTML=records.length?'Tidak ada alumni yang cocok dengan pencarian.':'Belum ada alumni yang disetujui untuk menampilkan jejaknya. Jadilah salah satu alumni pertama yang berbagi cerita.';return}
     content.className='grid';
-    content.innerHTML=list.map(x=>{
+    content.innerHTML=list.map((x,index)=>{
       const jobs=Array.isArray(x.pekerjaanRiwayat)?x.pekerjaanRiwayat:[];
       const jobsHtml=jobs.length?jobs.map(j=>'<div class="job"><b>'+esc(j.position||j.activity||'Pengalaman')+'</b>'+esc(j.employer||'')+(j.field?'<div class="meta">'+esc(j.field)+'</div>':'')+'<div class="meta">'+esc(j.yearStart||'')+(j.yearEnd?' – '+esc(j.yearEnd):j.current?' – Sekarang':'')+'</div></div>').join(''):'<div class="meta">Riwayat pekerjaan belum dibagikan.</div>';
       const photo=Array.isArray(x.foto)&&x.foto.length?x.foto[0]:null,photoUrl=photo?safePhotoUrl(photo.url):'';
-      const photoHtml=photoUrl?'<div class="person-photo"><img src="'+esc(photoUrl)+'" alt="Foto '+esc(x.nama)+'" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="person-photo"><div class="photo-fallback">'+esc((x.nama||'DP').trim().slice(0,1).toUpperCase())+'</div></div>';
+      const fx=focusPercent(photo&&photo.focusX,50),fy=focusPercent(photo&&photo.focusY,50),fit=photo&&photo.fit==='contain'?'contain':'cover';
+      const photoHtml=photoUrl?'<div class="person-photo"><img src="'+esc(photoUrl)+'" style="--alumni-fit:'+fit+';--alumni-x:'+fx+'%;--alumni-y:'+fy+'%" alt="Foto '+esc(x.nama)+'" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="person-photo"><div class="photo-fallback">'+esc((x.nama||'DP').trim().slice(0,1).toUpperCase())+'</div></div>';
       const classLabel=x.kelasXII||x.kelasSMA||'';
       const tags=(x.tahunLulus?'<span class="pill">Lulus SMA '+esc(x.tahunLulus)+'</span>':'')+(classLabel?'<span class="pill purple">Kelas '+esc(classLabel.replace(/^XII:\s*/i,''))+'</span>':'');
       const pesan=x.pesan||x.kontribusi||'';
-      const messageHtml=pesan?'<section class="message-box"><div class="subhead">Pesan untuk almamater</div><p>'+esc(pesan)+'</p></section>':'';
-      return '<article class="person">'+photoHtml+'<div class="person-main"><header class="person-heading"><div><h3>'+esc(x.nama)+'</h3><div class="meta">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div></div></header><div class="profile-content"><section><div class="subhead">Riwayat pendidikan</div>'+eduList(x.pendidikan)+'</section><section><div class="subhead">Perjalanan karier dan pekerjaan</div>'+jobsHtml+(x.domisili?'<div class="meta" style="margin-top:8px">Domisili: '+esc(x.domisili)+'</div>':'')+'</section>'+messageHtml+'</div><div class="person-footer"><span class="meta">Cerita dan perjalanan alumni lintas angkatan</span><span class="meta">SMA Dharma Pancasila Medan</span></div></div></article>';
+      const key='alumniCard'+index;
+      const education=eduList(x.pendidikan);
+      const message=pesan?'<div class="message-box"><p>'+esc(pesan)+'</p></div>':'<div class="meta">Belum ada pesan untuk almamater.</div>';
+      return '<article class="person">'+photoHtml+'<div class="person-main"><header class="person-heading"><div><h3>'+esc(x.nama)+'</h3><div class="meta">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div></div></header><div class="journey-tabs" role="tablist" aria-label="Informasi alumni"><button type="button" class="journey-tab" data-journey-card="'+key+'" data-journey-tab="edu" aria-selected="true">Pendidikan</button><button type="button" class="journey-tab" data-journey-card="'+key+'" data-journey-tab="job" aria-selected="false">Pekerjaan</button><button type="button" class="journey-tab" data-journey-card="'+key+'" data-journey-tab="message" aria-selected="false">Pesan</button></div><div class="journey-panel" data-journey-panel="'+key+'-edu">'+education+'</div><div class="journey-panel" data-journey-panel="'+key+'-job" hidden>'+jobsHtml+(x.domisili?'<div class="meta" style="margin-top:6px">Domisili: '+esc(x.domisili)+'</div>':'')+'</div><div class="journey-panel" data-journey-panel="'+key+'-message" hidden>'+message+'</div><div class="person-footer"><span class="meta">Cerita lintas angkatan</span><span class="meta">SMA Dharma Pancasila Medan</span></div></div></article>';
     }).join('');
   }
+  content.addEventListener('click',function(event){const button=event.target.closest('[data-journey-tab]');if(!button)return;const card=button.getAttribute('data-journey-card'),tab=button.getAttribute('data-journey-tab');content.querySelectorAll('[data-journey-card="'+card+'"]').forEach(function(b){b.setAttribute('aria-selected',b===button?'true':'false')});content.querySelectorAll('[data-journey-panel^="'+card+'-"]').forEach(function(panel){panel.hidden=!panel.getAttribute('data-journey-panel').endsWith('-'+tab)});});
   window.__renderAlumniJourney=function(data){if(!Array.isArray(data)){records=[];content.className='error';content.textContent='Data jejak alumni belum dapat dimuat.';return}records=data;render()};
   search.addEventListener('input',render);
   if(!appUrl){content.className='error';content.textContent='Layanan data alumni belum dikonfigurasi. Hubungi administrator website.';return}
