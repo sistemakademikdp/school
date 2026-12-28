@@ -18,21 +18,23 @@ body{margin:0;background:linear-gradient(180deg,#e7e2f1 0,#f5f3f9 300px,#f6f5f8 
 .person{width:100%;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center;height:252px;min-height:252px;padding:15px 21px 15px 15px;overflow:hidden;background:linear-gradient(112deg,#090a0e 0%,#11131a 66%,#191720 100%);border:1px solid #302b35;border-radius:19px;box-shadow:0 13px 30px rgba(10,9,15,.18);color:var(--alumni-white)}
 .person-photo{position:relative;width:100%;height:220px;min-height:0;max-height:220px;overflow:hidden;align-self:center;border-radius:13px;background:#171820;border:1px solid #34313a}.person-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--alumni-fit,contain);object-position:var(--alumni-x,50%) var(--alumni-y,50%);background:#15161d}.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#28242f,#15161d);color:var(--alumni-gold);font:800 clamp(54px,8vw,82px) 'Manrope',sans-serif}
 .person-main{height:220px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0;color:var(--alumni-white)}
-.journey-slider{height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.13);padding-top:10px}
-.journey-slides{position:relative;flex:1 1 auto;min-width:0;min-height:0;height:0;overflow:hidden}
-.journey-slide{position:absolute;inset:0;min-width:0;min-height:0;display:flex;flex-direction:column;animation:journeyFade .35s ease both;color:var(--alumni-white)}
+.journey-slider{height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid rgba(255,255,255,.13);padding-top:10px}
+.journey-slides{position:relative;display:grid;grid-template-rows:minmax(0,1fr);flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}
+.journey-slide{grid-area:1/1;min-width:0;min-height:0;display:none;flex-direction:column;overflow:hidden;animation:journeyFade .25s ease both;color:var(--alumni-white)}
+.journey-slide:not([hidden]){display:flex}
 .journey-slide[hidden]{display:none!important}
-.journey-slide-kicker{font-size:9px;line-height:1.3;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--alumni-gold);margin-bottom:5px}
-.journey-slide h4{margin:0 0 7px;font:800 clamp(16px,1.6vw,20px)/1.2 'Manrope',sans-serif;color:#fff;letter-spacing:-.02em}
-.journey-slide-body{min-width:0;min-height:0;flex:1 1 auto;overflow:auto;overflow-wrap:anywhere;padding:1px 8px 5px 0;color:#f4f2ed;font-size:12px;line-height:1.5;scrollbar-width:thin;scrollbar-color:#88794d transparent}
-.journey-slide-body::-webkit-scrollbar{width:5px}.journey-slide-body::-webkit-scrollbar-thumb{background:#88794d;border-radius:8px}
+.journey-slide-kicker{flex:0 0 auto;font-size:9px;line-height:1.35;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--alumni-gold);margin:0 0 5px}
+.journey-slide h4{flex:0 0 auto;margin:0 0 7px;font:800 clamp(16px,1.6vw,20px)/1.25 'Manrope',sans-serif;color:#fff;letter-spacing:-.02em}
+.journey-slide-body{display:block;min-width:0;min-height:0;flex:1 1 0%;height:auto;max-height:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:1px 9px 7px 0;color:#f4f2ed;font-size:12px;line-height:1.55;scrollbar-width:thin;scrollbar-color:#88794d transparent}
+.identity-panel{display:block;min-width:0;min-height:0;flex:1 1 0%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:1px 9px 7px 0}
+.journey-slide-body::-webkit-scrollbar,.identity-panel::-webkit-scrollbar{width:5px}.journey-slide-body::-webkit-scrollbar-thumb,.identity-panel::-webkit-scrollbar-thumb{background:#88794d;border-radius:8px}
 .journey-slide-body .meta{color:#c4c1cb}.journey-slide-body .edu{border-left:2px solid #ad9551;padding:0 0 8px 10px;margin:0 0 7px 3px}.journey-slide-body .edu b{display:block;font-size:12px;color:#fff}.journey-slide-body .edu small{font-size:10px;color:#c4c1cb}.journey-slide-body .job{background:#1a1b23;border:1px solid #34313a;border-radius:9px;padding:8px 10px;font-size:11px;margin:0 0 6px;color:#f4f2ed}.journey-slide-body .job b{display:block;color:#fff}.journey-slide-body .message-box{background:#1a1b23;border:1px solid #34313a;border-radius:10px;padding:9px 11px}.journey-slide-body .message-box p{margin:0;color:#f4f2ed;white-space:pre-wrap;overflow-wrap:anywhere}
 .identity-name{font:800 clamp(20px,2.3vw,29px)/1.12 'Manrope',sans-serif;color:#fff;letter-spacing:-.035em;margin:0 0 5px;overflow-wrap:anywhere}.identity-school{font-size:11px;color:#c4c1cb}.profile-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;background:rgba(233,199,102,.14);border:1px solid rgba(233,199,102,.34);font-size:10px;font-weight:900;color:#f3d984}.pill.purple{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#eeeaf5}
-.journey-slide-footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.13)}.journey-slide-status{display:flex;align-items:center;gap:9px;min-width:0}.journey-slide-count{font:800 10px 'Manrope',sans-serif;color:#f0d77e;white-space:nowrap}.journey-dots{display:flex;align-items:center;gap:6px}.journey-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#585662;cursor:pointer;transition:width .18s ease,background .18s ease}.journey-dot[aria-current="true"]{width:20px;border-radius:8px;background:#e9c766}.journey-arrows{display:flex;gap:6px}.journey-arrow{width:27px;height:27px;border:1px solid #49424d;border-radius:8px;background:#1a1b23;color:#f4d979;font-size:18px;line-height:1;cursor:pointer}.journey-arrow:hover{background:#2b2931;border-color:#b59b54}
+.journey-slide-footer{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.13)}.journey-slide-status{display:flex;align-items:center;gap:9px;min-width:0}.journey-slide-count{font:800 10px 'Manrope',sans-serif;color:#f0d77e;white-space:nowrap}.journey-dots{display:flex;align-items:center;gap:6px}.journey-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#585662;cursor:pointer;transition:width .18s ease,background .18s ease}.journey-dot[aria-current="true"]{width:20px;border-radius:8px;background:#e9c766}.journey-arrows{display:flex;gap:6px}.journey-arrow{width:27px;height:27px;border:1px solid #49424d;border-radius:8px;background:#1a1b23;color:#f4d979;font-size:18px;line-height:1;cursor:pointer}.journey-arrow:hover{background:#2b2931;border-color:#b59b54}
 .person-footer{display:none}.empty,.loading,.error{background:#fff;border:1px solid #e8e4ef;border-radius:18px;padding:28px;text-align:center;color:var(--muted)}.btn{display:inline-block;padding:11px 16px;background:#282438;color:#fff;text-decoration:none;border-radius:11px;font-size:12px;font-weight:900}.foot{text-align:center;padding:30px 0;color:#676473;font-size:11px}
 @keyframes journeyFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.wrap{width:calc(100% - 18px)}.toolbar{align-items:stretch;flex-direction:column;gap:10px}.toolbar input{max-width:none}.hero{border-radius:19px;padding:22px 18px}.hero h1{font-size:32px}.person{grid-template-columns:112px minmax(0,1fr);gap:12px;height:214px;min-height:214px;padding:10px;border-radius:15px}.person-photo{height:190px;max-height:190px}.person-main{height:190px}.journey-slider{padding-top:7px}.journey-slide h4{font-size:14px;margin-bottom:5px}.journey-slide-kicker{font-size:8px;margin-bottom:4px}.journey-slide-body{font-size:11px;line-height:1.42}.journey-slide-body .edu b{font-size:11px}.journey-slide-body .job{font-size:10px;padding:6px 8px}.identity-name{font-size:18px}.profile-tags{margin-top:8px}.pill{font-size:9px;padding:4px 7px}.journey-slide-footer{margin-top:6px;padding-top:6px;gap:5px}.journey-arrow{width:25px;height:25px}.journey-slide-count{font-size:9px}}
-@media(max-width:420px){.person{grid-template-columns:94px minmax(0,1fr);gap:9px;height:204px;min-height:204px;padding:8px}.person-photo{height:186px;max-height:186px}.person-main{height:186px}.identity-name{font-size:16px}.identity-school{font-size:10px}.journey-slide h4{font-size:13px}.journey-slide-body{font-size:10px}.journey-dots{gap:4px}.journey-dot{width:6px;height:6px}.journey-dot[aria-current="true"]{width:16px}.journey-slide-count{font-size:8px}.journey-arrows{gap:4px}.journey-arrow{width:23px;height:23px}}
+@media(max-width:760px){.wrap{width:calc(100% - 18px)}.toolbar{align-items:stretch;flex-direction:column;gap:10px}.toolbar input{max-width:none}.hero{border-radius:19px;padding:22px 18px}.hero h1{font-size:32px}.person{grid-template-columns:112px minmax(0,1fr);gap:12px;height:226px;min-height:226px;padding:10px;border-radius:15px}.person-photo{height:202px;max-height:202px}.person-main{height:202px}.journey-slider{padding-top:7px}.journey-slide h4{font-size:14px;margin-bottom:5px}.journey-slide-kicker{font-size:8px;margin-bottom:4px}.journey-slide-body{font-size:11px;line-height:1.42}.journey-slide-body .edu b{font-size:11px}.journey-slide-body .job{font-size:10px;padding:6px 8px}.identity-name{font-size:18px}.profile-tags{margin-top:8px}.pill{font-size:9px;padding:4px 7px}.journey-slide-footer{margin-top:6px;padding-top:6px;gap:5px}.journey-arrow{width:25px;height:25px}.journey-slide-count{font-size:9px}}
+@media(max-width:420px){.person{grid-template-columns:88px minmax(0,1fr);gap:9px;height:218px;min-height:218px;padding:8px}.person-photo{height:200px;max-height:200px}.person-main{height:200px}.identity-name{font-size:16px}.identity-school{font-size:10px}.journey-slide h4{font-size:13px}.journey-slide-body{font-size:10px}.journey-dots{gap:4px}.journey-dot{width:6px;height:6px}.journey-dot[aria-current="true"]{width:16px}.journey-slide-count{font-size:8px}.journey-arrows{gap:4px}.journey-arrow{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.journey-slide{animation:none!important}.journey-dot{transition:none!important}}
 </style>
 </head>
@@ -65,21 +67,7 @@ body{margin:0;background:linear-gradient(180deg,#e7e2f1 0,#f5f3f9 300px,#f6f5f8 
       const active=i===next;
       slide.hidden=!active;
       slide.setAttribute('aria-hidden',active?'false':'true');
-      if(active){
-        // Jaga area slide tetap di dalam kartu; teks panjang dapat discroll pada panelnya.
-        slide.style.setProperty('display','flex','important');
-        slide.style.setProperty('height','100%','important');
-        slide.style.setProperty('max-height','100%','important');
-        slide.style.setProperty('overflow','hidden','important');
-        const body=slide.querySelector('.journey-slide-body');
-        if(body){
-          body.style.setProperty('display','block','important');
-          body.style.setProperty('height','auto','important');
-          body.style.setProperty('min-height','0','important');
-          body.style.setProperty('max-height','none','important');
-          body.style.setProperty('overflow','auto','important');
-        }
-      }
+      // Hanya slide aktif yang masuk ke grid. Tidak ada positioning absolut atau tinggi paksa.
     });
     slider.querySelectorAll('[data-journey-to]').forEach(function(dot){dot.setAttribute('aria-current',Number(dot.getAttribute('data-journey-to'))===next?'true':'false');});
     const count=slider.querySelector('[data-journey-count]');
@@ -118,7 +106,7 @@ body{margin:0;background:linear-gradient(180deg,#e7e2f1 0,#f5f3f9 300px,#f6f5f8 
       const education=eduList(x.pendidikan);
       const message=pesan?'<div class="message-box"><p>'+esc(pesan)+'</p></div>':'<div class="meta">Belum ada pesan untuk almamater.</div>';
       const jobsWithAddress=jobsHtml+(x.domisili?'<div class="meta" style="margin-top:6px">Domisili: '+esc(x.domisili)+'</div>':'');
-      const identity='<div class="journey-slide-body"><div class="identity-name">'+esc(x.nama||'Alumni Dharma Pancasila')+'</div><div class="identity-school">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div></div>';
+      const identity='<div class="identity-panel"><div class="identity-name">'+esc(x.nama||'Alumni Dharma Pancasila')+'</div><div class="identity-school">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div></div>';
       const slides=[
         '<section class="journey-slide" data-journey-slide="0" aria-hidden="false"><div class="journey-slide-kicker">01 • IDENTITAS ALUMNI</div><h4>Informasi Nama</h4>'+identity+'</section>',
         '<section class="journey-slide" data-journey-slide="1" aria-hidden="true" hidden><div class="journey-slide-kicker">02 • RIWAYAT PENDIDIKAN</div><h4>Perjalanan Pendidikan</h4><div class="journey-slide-body">'+education+'</div></section>',
