@@ -20,7 +20,7 @@
     #cameraPreview{width:min(100%,300px);height:190px;object-fit:cover;transform:scaleX(-1);border-radius:13px;background:#111;display:none;margin:0 auto 12px;border:2px solid #dce6df}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 20px;font-size:14px;font-weight:700;background:linear-gradient(180deg,#ddbd68,var(--gold));color:#2b2109;cursor:pointer;min-height:44px}
     .btn:disabled{opacity:.55;cursor:wait}.btn.alt{background:#fff;border:1px solid var(--line);color:var(--navy);box-shadow:none}
-    #permissionStatus{min-height:21px;margin:10px 0 0;font-size:12px;color:var(--mut)}
+    #permissionStatus{min-height:21px;margin:10px 0 0;font-size:12px;color:var(--mut)}.calibration-panel{margin:12px auto 0;max-width:390px;text-align:left;background:#f7f8fc;border:1px solid #e2e7f0;border-radius:12px;padding:12px}.calibration-panel[hidden]{display:none}.calibration-title{font-size:11px;color:var(--navy);font-weight:900;margin-bottom:7px}.calibration-progress{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-bottom:9px}.calibration-progress i{height:5px;border-radius:99px;background:#e2e7f0}.calibration-progress i.done{background:#15803d}.calibration-progress i.active{background:#c9a24a}.calibration-instruction{font-size:12px;line-height:1.45;color:#34425e;font-weight:700}.calibration-small{font-size:10px;color:#64708a;margin-top:5px}
     #cameraDock{display:none!important}
     .dockHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:9px;font-weight:800;letter-spacing:.04em}
     .dockHead span{display:flex;align-items:center;gap:6px;min-width:0}.dockLive{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 3px #22c55e25;flex:none}
@@ -60,6 +60,7 @@
       <h2 id="permissionTitle">Aktifkan Kamera untuk CBT</h2>
       <p>Ujian ini mewajibkan pemantauan kamera. Tekan tombol di bawah, lalu pilih <b>Izinkan (Allow)</b> pada permintaan resmi browser. Kamera hanya diproses di perangkat dan tidak direkam.</p>
       <video id="cameraPreview" autoplay muted playsinline></video>
+      <div id="calibrationPanel" class="calibration-panel" hidden><div class="calibration-title">PEMERIKSAAN ARAH WAJAH • <span id="calibrationCounter">0/9</span></div><div class="calibration-progress" id="calibrationProgress"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="calibration-instruction" id="calibrationInstruction">Lihat lurus ke kamera.</div><div class="calibration-small">Ikuti arahan satu per satu dan tahan posisi sebentar sampai indikator berganti.</div></div>
       <button id="allowCameraBtn" class="btn" type="button">Aktifkan Kamera</button>
       <div id="permissionStatus" aria-live="polite">Izin kamera belum diminta.</div>
       <button id="cancelCameraBtn" class="btn alt" type="button" style="margin-top:8px">Kembali ke Ujian</button>
@@ -92,10 +93,10 @@
         <summary>Indikator yang dipantau</summary>
         <ul>
           <li>Arah kepala menoleh ke samping melebihi durasi yang ditetapkan pada pengaturan ujian.</li>
-          <li>Wajah tidak terdeteksi sekitar 10 detik.</li>
-          <li>Lebih dari satu wajah sekitar 3 detik.</li>
+          <li>Wajah tidak terdeteksi sekitar 7 detik.</li>
+          <li>Lebih dari satu wajah sekitar 2 detik.</li>
           <li>Kamera terputus atau pemantauan berhenti.</li>
-          <li>Perpindahan tab, fokus jendela, dan perubahan ukuran layar.</li>
+          <li>Perpindahan tab, perubahan ukuran area layar, dan indikasi penggunaan mode belah layar / multi-jendela (sesuai kemampuan browser).</li>
           <li>Status layar penuh dan pintasan tangkapan layar yang didukung browser.</li>
         </ul>
         <p>Deteksi otomatis dapat keliru karena pencahayaan, posisi perangkat, atau gerakan wajar. Pengawas perlu meninjau catatan sebelum mengambil keputusan.</p>
@@ -122,6 +123,10 @@
   var allowButton = document.getElementById('allowCameraBtn');
   var cancelButton = document.getElementById('cancelCameraBtn');
   var permissionStatus = document.getElementById('permissionStatus');
+  var calibrationPanel = document.getElementById('calibrationPanel');
+  var calibrationInstruction = document.getElementById('calibrationInstruction');
+  var calibrationCounter = document.getElementById('calibrationCounter');
+  var calibrationProgress = document.getElementById('calibrationProgress');
   var cameraPreview = document.getElementById('cameraPreview');
   var dock = document.getElementById('cameraDock');
   var dockVideo = document.getElementById('dockVideo');
@@ -144,7 +149,7 @@
   var state = {
     requestId:'', ujianId:'', attemptToken:'', stream:null, faceMesh:null, video:null,
     running:false, busy:false, loopTimer:null, heartbeatTimer:null, frameTimer:null, frameBusy:false, calibrated:false,
-    enforce:false, samples:[], calibrationAt:0, baseline:0,
+    enforce:false, samples:[], calibrationAt:0, baseline:0, pitchBaseline:0, calibrationStep:0, calibrationStepAt:0, calibrationHoldAt:0, yawRightSign:0, pitchUpSign:0, yawThreshold:0.075, pitchThreshold:0.03, splitBaseline:null, splitShrinkAt:0, splitReported:false, splitMonitorTimer:null,
     noFaceAt:0, noFaceSent:false, multiAt:0, multiSent:false,
     turnAt:0, turnSent:false, neutralAt:0, turnDurationSec:2, lastViolationAt:0,
     lastFaceAt:0, lostSent:false, lastStatusAt:0, lastStatusText:'', nonce:'', violationCount:0,
@@ -297,7 +302,7 @@
     if(dockMiniStatus){dockMiniStatus.textContent='Kamera '+(state.indicators.camera||'Siap').toLowerCase()+' · Kepala '+(state.indicators.head||'Menunggu').toLowerCase()+' · Pelanggaran '+(state.indicators.violations||'0');}
     if(before!==JSON.stringify(state.indicators) && state.requestId)sendToApp('CAMERA_INDICATORS',{requestId:state.requestId,indicators:state.indicators});
   }
-  function showPermission(){ permissionLayer.style.display='flex'; allowButton.disabled=false; allowButton.textContent='Aktifkan Kamera'; dock.classList.remove('collapsed'); if(dockToggle)dockToggle.textContent='−'; setStatus('Tekan Aktifkan Kamera, lalu pilih Izinkan pada browser.',false); }
+  function showPermission(){ permissionLayer.style.display='flex'; allowButton.disabled=false; allowButton.textContent='Aktifkan Kamera'; calibrationPanel.hidden=true; dock.classList.remove('collapsed'); if(dockToggle)dockToggle.textContent='−'; setStatus('Tekan Aktifkan Kamera, lalu pilih Izinkan pada browser.',false); }
   function hidePermission(){ permissionLayer.style.display='none'; }
   function ratioOf(landmarks){
     if(!landmarks || landmarks.length<264) return null;
@@ -305,6 +310,70 @@
     var span=Math.abs(Number(b.x)-Number(a.x));
     if(!isFinite(span)||span<0.035) return null;
     return (Number(n.x)-(Number(a.x)+Number(b.x))/2)/span;
+  }
+  function pitchOf(landmarks){
+    if(!landmarks || landmarks.length<153) return null;
+    var top=Number(landmarks[10].y), nose=Number(landmarks[1].y), chin=Number(landmarks[152].y);
+    var height=chin-top;
+    if(!isFinite(height)||height<0.08) return null;
+    return (nose-top)/height;
+  }
+  var CALIBRATION_LABELS=['Lihat lurus ke kamera','Tolehkan kepala ke kanan','Kembali menghadap lurus','Tolehkan kepala ke kiri','Kembali menghadap lurus','Arahkan kepala sedikit ke atas','Kembali menghadap lurus','Arahkan kepala sedikit ke bawah','Kembali menghadap lurus'];
+  function median(values){var a=values.slice().sort(function(x,y){return x-y;});return a.length?a[Math.floor(a.length/2)]:0;}
+  function showCalibrationStep(){
+    if(calibrationPanel)calibrationPanel.hidden=false;
+    if(calibrationInstruction)calibrationInstruction.textContent=CALIBRATION_LABELS[state.calibrationStep]||'Pemeriksaan selesai.';
+    if(calibrationCounter)calibrationCounter.textContent=Math.min(state.calibrationStep+1,9)+'/9';
+    if(calibrationProgress){Array.from(calibrationProgress.children).forEach(function(el,i){el.className=i<state.calibrationStep?'done':(i===state.calibrationStep?'active':'');});}
+    if(state.calibrationStep===0)allowButton.textContent='Kamera aktif · Kalibrasi dimulai';
+  }
+  function nextCalibrationStep(now){
+    state.calibrationStep++;
+    state.calibrationStepAt=now;
+    state.calibrationHoldAt=0;
+    state.stepYawSamples=[];
+    state.stepPitchSamples=[];
+    showCalibrationStep();
+  }
+  function finishCalibration(){
+    state.calibrated=true;
+    state.baseline=state.yawBaseline;
+    state.pitchBaseline=state.pitchBaselineValue;
+    state.yawThreshold=Math.max(0.065,Math.min(0.15,Math.max(state.yawRightAmplitude||0,state.yawLeftAmplitude||0)*0.48));
+    state.pitchThreshold=Math.max(0.025,Math.min(0.085,Math.max(state.pitchUpAmplitude||0,state.pitchDownAmplitude||0)*0.48));
+    cameraPreview.style.display='none';dockVideo.style.display='block';dockVideo.srcObject=state.stream;dockVideo.play().catch(function(){});
+    dock.style.display='block';hidePermission();
+    updateIndicators({face:'Terverifikasi',head:'Kalibrasi selesai',people:'1 wajah',camera:'Aktif',violations:'0'});
+    setStatus('Pemeriksaan wajah selesai. Ujian siap dimulai.',false);
+    sendToApp('CAMERA_READY',{requestId:state.requestId,calibration:{face:true,directions:['depan','kanan','kiri','atas','bawah']}});
+    state.heartbeatTimer=setInterval(function(){if(state.running)sendToApp('CAMERA_HEARTBEAT',{requestId:state.requestId,ujianId:state.ujianId,attemptToken:state.attemptToken});},2000);
+  }
+  function processCalibration(yaw,pitch,now){
+    var step=state.calibrationStep,dy=yaw-(state.yawBaseline||0),dp=pitch-(state.pitchBaselineValue||0),ready=false;
+    if(step===0){
+      state.samples.push(yaw);state.pitchSamples.push(pitch);
+      updateIndicators({face:'Terdeteksi',head:'Arah depan',people:'1 wajah',camera:'Aktif'});
+      if(now-state.calibrationStepAt>=1900 && state.samples.length>=10){state.yawBaseline=median(state.samples);state.pitchBaselineValue=median(state.pitchSamples);nextCalibrationStep(now);setStatus('Arah wajah depan tersimpan. Sekarang ikuti arah yang ditampilkan.',false);}else setStatus('Pemeriksaan arah wajah 1/9: pertahankan wajah menghadap lurus ke kamera.',false);
+      return;
+    }
+    if(step===1 || step===3){
+      var ok=step===1?Math.abs(dy)>=0.085:(state.yawRightSign && dy*state.yawRightSign<=-0.075);
+      if(ok){state.calibrationHoldAt=state.calibrationHoldAt||now;if(now-state.calibrationHoldAt>=550){var amp=Math.abs(dy);if(step===1){state.yawRightSign=dy>=0?1:-1;state.yawRightAmplitude=amp;}else state.yawLeftAmplitude=amp;ready=true;}}
+      else state.calibrationHoldAt=0;
+    }else if(step===5 || step===7){
+      var okp=step===5?Math.abs(dp)>=0.035:(state.pitchUpSign && dp*state.pitchUpSign<=-0.03);
+      if(okp){state.calibrationHoldAt=state.calibrationHoldAt||now;if(now-state.calibrationHoldAt>=550){var pamp=Math.abs(dp);if(step===5){state.pitchUpSign=dp>=0?1:-1;state.pitchUpAmplitude=pamp;}else state.pitchDownAmplitude=pamp;ready=true;}}
+      else state.calibrationHoldAt=0;
+    }else{
+      var centerYaw=Math.abs(dy)<=Math.max(0.055,state.yawThreshold*0.72);
+      var centerPitch=Math.abs(dp)<=Math.max(0.02,state.pitchThreshold*0.72);
+      if(centerYaw&&centerPitch){state.calibrationHoldAt=state.calibrationHoldAt||now;if(now-state.calibrationHoldAt>=450)ready=true;}else state.calibrationHoldAt=0;
+    }
+    if(ready){nextCalibrationStep(now);if(state.calibrationStep>=9){showCalibrationStep();finishCalibration();return;}setStatus('Bagus. Lanjutkan mengikuti arahan pemeriksaan wajah.',false);return;}
+    var elapsed=now-state.calibrationStepAt;
+    if(elapsed>14000){setStatus('Arah belum terbaca. Gerakkan kepala sedikit lebih jelas, tahan posisi, dan pastikan pencahayaan cukup.',true);}
+    else setStatus('Langkah '+(step+1)+'/9: '+CALIBRATION_LABELS[step]+'. Tahan posisi sebentar.',false);
+    updateIndicators({face:'Terdeteksi',head:step===0?'Arah depan':'Kalibrasi '+(step+1)+'/9',people:'1 wajah',camera:'Aktif'});
   }
   function reportViolation(reason){
     if(!state.enforce || state.lostSent) return;
@@ -317,39 +386,60 @@
     sendToApp('CAMERA_VIOLATION',{requestId:state.requestId,ujianId:state.ujianId,attemptToken:state.attemptToken,reason:reason});
   }
   function statusToApp(message,stateName){ sendToApp('CAMERA_STATUS',{message:message,state:stateName||'ok'}); }
+  function checkSplitScreen(){
+    if(!state.enforce || !state.splitBaseline || state.splitReported)return;
+    var w=Math.max(1,window.innerWidth||document.documentElement.clientWidth||1);
+    var h=Math.max(1,window.innerHeight||document.documentElement.clientHeight||1);
+    var bw=state.splitBaseline.w,bh=state.splitBaseline.h;
+    var widthDrop=(w < bw*0.80) && (bw-w > 110);
+    var heightDrop=(h < bh*0.78) && (bh-h > 100);
+    // Periksa juga ukuran viewport terhadap area layar perangkat untuk mendeteksi
+    // jendela yang sejak awal sudah dibuka dalam mode multi-jendela/belah layar.
+    var sw=Math.max(1,(window.screen&&window.screen.availWidth)||w);
+    var sh=Math.max(1,(window.screen&&window.screen.availHeight)||h);
+    var initiallyNarrow=(w < sw*0.76) && (sw-w > 110);
+    var initiallyShort=(h < sh*0.72) && (sh-h > 100);
+    var now=Date.now();
+    if(widthDrop||heightDrop||initiallyNarrow||initiallyShort){state.splitShrinkAt=state.splitShrinkAt||now;if(now-state.splitShrinkAt>=1200){state.splitReported=true;reportViolation('Ukuran area ujian berubah atau lebih kecil dari layar perangkat; kemungkinan mode belah layar atau multi-jendela.');}}
+    else state.splitShrinkAt=0;
+  }
   function stopCamera(notify){
     var stopIdentity={requestId:state.requestId,nonce:state.nonce,ujianId:state.ujianId,attemptToken:state.attemptToken};
-    state.running=false; state.enforce=false; state.busy=false;
-    if(state.loopTimer) clearTimeout(state.loopTimer);
-    if(state.heartbeatTimer) clearInterval(state.heartbeatTimer);
-    if(state.frameTimer) clearInterval(state.frameTimer);
-    state.loopTimer=null;state.heartbeatTimer=null;state.frameTimer=null;state.frameBusy=false;
-    if(state.faceMesh && state.faceMesh.close){try{var r=state.faceMesh.close();if(r&&r.catch)r.catch(function(){});}catch(e){}}
+    state.running=false;state.enforce=false;state.busy=false;
+    if(state.loopTimer)clearTimeout(state.loopTimer);
+    if(state.heartbeatTimer)clearInterval(state.heartbeatTimer);
+    if(state.frameTimer)clearInterval(state.frameTimer);
+    if(state.splitMonitorTimer)clearInterval(state.splitMonitorTimer);
+    state.loopTimer=null;state.heartbeatTimer=null;state.frameTimer=null;state.splitMonitorTimer=null;state.frameBusy=false;
+    if(state.faceMesh&&state.faceMesh.close){try{var closeResult=state.faceMesh.close();if(closeResult&&closeResult.catch)closeResult.catch(function(){});}catch(e){}}
     state.faceMesh=null;
-    if(state.stream && state.stream.getTracks) state.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});
+    if(state.stream&&state.stream.getTracks)state.stream.getTracks().forEach(function(track){try{track.stop();}catch(e){}});
     state.stream=null;
-    [cameraPreview,dockVideo].forEach(function(v){try{v.pause();v.srcObject=null;}catch(e){}});
-    dock.style.display='none';
-    if(notify) sendToApp('CAMERA_STOPPED',stopIdentity);
-    state.requestId='';state.nonce='';state.ujianId='';state.attemptToken='';state.calibrated=false;state.samples=[];state.lostSent=false;state.violationCount=0;
-    state.events=[];
+    [cameraPreview,dockVideo].forEach(function(video){try{video.pause();video.srcObject=null;}catch(e){}});
+    cameraPreview.style.display='none';dock.style.display='none';
+    if(notify)sendToApp('CAMERA_STOPPED',stopIdentity);
+    state.requestId='';state.nonce='';state.ujianId='';state.attemptToken='';state.calibrated=false;
+    state.samples=[];state.pitchSamples=[];state.stepYawSamples=[];state.stepPitchSamples=[];
+    state.splitBaseline=null;state.splitShrinkAt=0;state.splitReported=false;
+    state.lostSent=false;state.violationCount=0;state.events=[];
     if(dockMiniEvent){dockMiniEvent.style.display='none';dockMiniEvent.textContent='';}
     state.indicators={face:'Menunggu',head:'Kalibrasi',people:'Menunggu',camera:'Tidak aktif',focus:'Normal',violations:'0'};
     updateIndicators(state.indicators);renderViolationEvents();
   }
   function failStart(message){
-    var rid=state.requestId, nn=state.nonce;
-    stopCamera(false);
-    hidePermission();
-    sendToApp('CAMERA_ERROR',{requestId:rid,nonce:nn,message:message});
+    var requestId=state.requestId,nonce=state.nonce;
+    stopCamera(false);hidePermission();
+    sendToApp('CAMERA_ERROR',{requestId:requestId,nonce:nonce,message:message});
   }
   function loadFaceMesh(){
     return new Promise(function(resolve,reject){
-      if(window.FaceMesh) return resolve();
+      if(window.FaceMesh)return resolve();
       var script=document.getElementById('faceMeshLibrary');
       if(script){script.addEventListener('load',function(){window.FaceMesh?resolve():reject(new Error('Modul deteksi wajah tidak tersedia.'));},{once:true});script.addEventListener('error',function(){reject(new Error('Modul deteksi wajah gagal dimuat. Periksa koneksi internet.'));},{once:true});return;}
       script=document.createElement('script');script.id='faceMeshLibrary';script.src='https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@'+FACE_VERSION+'/face_mesh.js';script.crossOrigin='anonymous';
-      script.onload=function(){window.FaceMesh?resolve():reject(new Error('Modul deteksi wajah tidak tersedia.'));};script.onerror=function(){reject(new Error('Gagal memuat modul deteksi wajah dari CDN.'));};document.head.appendChild(script);
+      script.onload=function(){window.FaceMesh?resolve():reject(new Error('Modul deteksi wajah tidak tersedia.'));};
+      script.onerror=function(){reject(new Error('Gagal memuat modul deteksi wajah dari CDN.'));};
+      document.head.appendChild(script);
     });
   }
   function onResults(results){
@@ -357,41 +447,31 @@
     var now=Date.now();
     var faces=results&&Array.isArray(results.multiFaceLandmarks)?results.multiFaceLandmarks:[];
     if(!state.calibrated){
-      if(faces.length===1){var sample=ratioOf(faces[0]);if(sample!==null)state.samples.push(sample);}
-      var elapsed=now-state.calibrationAt;
-      updateIndicators({face:faces.length===1?'Terlihat':'Belum jelas',head:'Kalibrasi',people:String(faces.length)+' wajah',camera:'Aktif'});
-      if(elapsed>=3200 && state.samples.length>=8){
-        var vals=state.samples.slice().sort(function(a,b){return a-b;});
-        state.baseline=vals[Math.floor(vals.length/2)];state.calibrated=true;
-        cameraPreview.style.display='none';dockVideo.style.display='block';dockVideo.srcObject=state.stream;dockVideo.play().catch(function(){});
-        dock.style.display='block';hidePermission();
-        updateIndicators({face:'Terlihat',head:'Normal',people:'1 wajah',camera:'Aktif',violations:'0'});
-        setStatus('Kamera siap. Pratinjau tetap tampil pada layar ujian.',false);
-        sendToApp('CAMERA_READY',{requestId:state.requestId});
-        state.heartbeatTimer=setInterval(function(){if(state.running)sendToApp('CAMERA_HEARTBEAT',{requestId:state.requestId,ujianId:state.ujianId,attemptToken:state.attemptToken});},2000);
-      } else if(elapsed>25000){ failStart('Kalibrasi belum berhasil dalam 25 detik. Pastikan wajah terlihat jelas, berada di tengah, dan pencahayaan cukup.'); }
-      else setStatus('Kalibrasi awal: pandang lurus ke kamera selama beberapa detik ('+Math.min(100,Math.round(elapsed/32))+'%).',false);
-      return;
+      if(faces.length!==1){state.calibrationHoldAt=0;updateIndicators({face:faces.length?'Lebih dari satu':'Tidak terlihat',head:'Kalibrasi',people:String(faces.length)+' wajah',camera:'Aktif'});setStatus(faces.length?'Pastikan hanya satu wajah terlihat di kamera.':'Posisikan wajah di tengah kamera dan pastikan pencahayaan cukup.',true);if(now-state.calibrationAt>90000)failStart('Pemeriksaan arah wajah belum selesai. Pastikan hanya satu wajah terlihat, lalu ulangi izin kamera.');return;}
+      var yaw=ratioOf(faces[0]),pitch=pitchOf(faces[0]);if(yaw===null||pitch===null){state.calibrationHoldAt=0;setStatus('Posisi wajah belum terbaca jelas. Atur jarak dan arah kamera.',true);return;}
+      processCalibration(yaw,pitch,now);return;
     }
     if(!state.enforce) return;
+    checkSplitScreen();
     if(faces.length===0){
       updateIndicators({face:'Tidak terlihat',head:'Tidak terbaca',people:'0 wajah',camera:'Aktif'});
       state.noFaceAt=state.noFaceAt||now;setStatus('Wajah belum terlihat. Kembali menghadap kamera.',true);
-      if(!state.noFaceSent && now-state.noFaceAt>=10000){state.noFaceSent=true;reportViolation('Wajah tidak terdeteksi kamera selama sekitar 10 detik');}
+      if(!state.noFaceSent && now-state.noFaceAt>=7000){state.noFaceSent=true;reportViolation('Wajah tidak terdeteksi kamera selama sekitar 7 detik');}
       return;
     }
     state.noFaceAt=0;state.noFaceSent=false;
     if(faces.length>1){
       updateIndicators({face:'Terlihat',head:'Normal',people:String(faces.length)+' wajah',camera:'Aktif'});
       state.multiAt=state.multiAt||now;setStatus('Terdeteksi lebih dari satu wajah. Pastikan hanya peserta ujian di depan kamera.',true);
-      if(!state.multiSent && now-state.multiAt>=3000){state.multiSent=true;reportViolation('Terdeteksi lebih dari satu wajah di area kamera');}
+      if(!state.multiSent && now-state.multiAt>=2200){state.multiSent=true;reportViolation('Terdeteksi lebih dari satu wajah di area kamera');}
       return;
     }
     state.multiAt=0;state.multiSent=false;
-    var ratio=ratioOf(faces[0]);if(ratio===null){setStatus('Posisi wajah belum terbaca jelas.',true);return;}
-    var dev=Math.abs(ratio-state.baseline);
-    if(dev>=0.20){var turnLimitMs=Math.max(1000,Math.min(10000,Number(state.turnDurationSec||2)*1000));updateIndicators({face:'Terlihat',head:'Menoleh',people:'1 wajah',camera:'Aktif'});state.turnAt=state.turnAt||now;state.neutralAt=0;setStatus('Arah kepala menoleh. Kembali menghadap layar. Batas deteksi '+state.turnDurationSec+' detik.',true);if(!state.turnSent&&now-state.turnAt>=turnLimitMs){state.turnSent=true;reportViolation('Arah kepala/wajah menoleh ke samping selama lebih dari '+state.turnDurationSec+' detik');}}
-    else if(dev<=0.12){updateIndicators({face:'Terlihat',head:'Normal',people:'1 wajah',camera:'Aktif'});state.turnAt=0;if(state.turnSent){state.neutralAt=state.neutralAt||now;if(now-state.neutralAt>=1200){state.turnSent=false;state.neutralAt=0;}}else{state.neutralAt=0;setStatus('Pemantauan kamera aktif. Posisi wajah terlihat normal.',false);}}
+    var ratio=ratioOf(faces[0]),pitch=pitchOf(faces[0]);if(ratio===null||pitch===null){setStatus('Posisi wajah belum terbaca jelas.',true);return;}
+    var yawDev=Math.abs(ratio-state.yawBaseline),pitchDev=Math.abs(pitch-state.pitchBaselineValue);
+    var turned=(yawDev>state.yawThreshold*1.18)||(pitchDev>state.pitchThreshold*1.18);
+    if(turned){var turnLimitMs=Math.max(1000,Math.min(10000,Number(state.turnDurationSec||2)*1000));updateIndicators({face:'Terlihat',head:yawDev>state.yawThreshold*1.18?'Menoleh kanan/kiri':(pitch>state.pitchBaselineValue?'Menunduk':'Mendongak'),people:'1 wajah',camera:'Aktif'});state.turnAt=state.turnAt||now;state.neutralAt=0;setStatus('Arah kepala berubah dari posisi awal. Kembali menghadap layar.',true);if(!state.turnSent&&now-state.turnAt>=turnLimitMs){state.turnSent=true;reportViolation('Arah kepala menyimpang dari posisi awal (kanan/kiri/atas/bawah) selama lebih dari '+state.turnDurationSec+' detik');}}
+    else if(yawDev<state.yawThreshold*0.82 && pitchDev<state.pitchThreshold*0.82){updateIndicators({face:'Terlihat',head:'Normal',people:'1 wajah',camera:'Aktif'});state.turnAt=0;if(state.turnSent){state.neutralAt=state.neutralAt||now;if(now-state.neutralAt>=1200){state.turnSent=false;state.neutralAt=0;}}else{state.neutralAt=0;setStatus('Pemantauan kamera aktif. Posisi wajah terlihat normal.',false);}}
   }
   function loop(){
     if(!state.running)return;
@@ -413,7 +493,7 @@
       state.faceMesh=new window.FaceMesh({locateFile:function(file){return 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@'+FACE_VERSION+'/'+file;}});
       state.faceMesh.setOptions({maxNumFaces:2,refineLandmarks:true,minDetectionConfidence:0.55,minTrackingConfidence:0.55});
       state.faceMesh.onResults(onResults);
-      state.running=true;state.calibrationAt=Date.now();state.samples=[];state.calibrated=false;state.enforce=false;
+      state.running=true;state.calibrationAt=Date.now();state.calibrationStep=0;state.calibrationStepAt=Date.now();state.calibrationHoldAt=0;state.samples=[];state.pitchSamples=[];state.stepYawSamples=[];state.stepPitchSamples=[];state.yawBaseline=0;state.pitchBaselineValue=0;state.yawRightSign=0;state.pitchUpSign=0;state.yawRightAmplitude=0;state.yawLeftAmplitude=0;state.pitchUpAmplitude=0;state.pitchDownAmplitude=0;state.calibrated=false;state.enforce=false;showCalibrationStep();allowButton.textContent='Pemeriksaan arah wajah berlangsung';
       var track=state.stream.getVideoTracks()[0];
       if(track&&track.addEventListener)track.addEventListener('ended',function(){if(!state.running)return;if(state.enforce){state.lostSent=true;updateIndicators({camera:'Terputus'});sendToApp('CAMERA_LOST',{requestId:state.requestId,ujianId:state.ujianId,attemptToken:state.attemptToken,reason:'Kamera terputus saat ujian berlangsung'});}else failStart('Kamera terputus sebelum ujian dimulai.');});
       loop();
@@ -476,7 +556,7 @@
       if(state.running)stopCamera(false);
       state.requestId=String(d.requestId||'');state.nonce=String(d.nonce||'');state.ujianId=String(d.ujianId||'');state.attemptToken='';
       if(state.requestId.length<8||state.nonce.length<12)return;
-      state.enforce=false;state.calibrated=false;state.samples=[];state.noFaceAt=0;state.noFaceSent=false;state.multiAt=0;state.multiSent=false;state.turnAt=0;state.turnSent=false;state.neutralAt=0;state.turnDurationSec=Math.max(1,Math.min(10,Math.round(Number(d.batasMenolehDetik)||2)));state.lastViolationAt=0;state.lostSent=false;state.lastStatusAt=0;state.lastStatusText='';state.violationCount=0;state.events=[];
+      state.enforce=false;state.calibrated=false;state.splitBaseline={w:Math.max(1,window.innerWidth||document.documentElement.clientWidth||1),h:Math.max(1,window.innerHeight||document.documentElement.clientHeight||1)};state.splitShrinkAt=0;state.splitReported=false;state.samples=[];state.pitchSamples=[];state.calibrationStep=0;state.noFaceAt=0;state.noFaceSent=false;state.multiAt=0;state.multiSent=false;state.turnAt=0;state.turnSent=false;state.neutralAt=0;state.turnDurationSec=Math.max(1,Math.min(10,Math.round(Number(d.batasMenolehDetik)||2)));state.lastViolationAt=0;state.lostSent=false;state.lastStatusAt=0;state.lastStatusText='';state.violationCount=0;state.events=[];
       updateIndicators({face:'Menunggu',head:'Kalibrasi',people:'Menunggu',camera:'Siap',focus:'Normal',violations:'0'});renderViolationEvents();
       showPermission();return;
     }
@@ -498,6 +578,10 @@
     if(d.type==='CAMERA_ENFORCE'){
       if(!state.running||!state.calibrated)return;
       state.ujianId=String(d.ujianId||'');state.attemptToken=String(d.attemptToken||'');state.enforce=true;
+      if(!state.splitBaseline)state.splitBaseline={w:Math.max(1,window.innerWidth||document.documentElement.clientWidth||1),h:Math.max(1,window.innerHeight||document.documentElement.clientHeight||1)};
+      state.splitShrinkAt=0;state.splitReported=false;checkSplitScreen();
+      if(state.splitMonitorTimer)clearInterval(state.splitMonitorTimer);
+      state.splitMonitorTimer=setInterval(checkSplitScreen,650);
       sendToApp('CAMERA_ENFORCE_ACK',{requestId:state.requestId,nonce:state.nonce,ujianId:state.ujianId,attemptToken:state.attemptToken});
       updateIndicators({camera:'Aktif'});
       startCameraFrameBridge();
@@ -575,6 +659,8 @@
   document.addEventListener('visibilitychange',function(){
     if(document.hidden && state.enforce){reportViolation('Tab/jendela halaman ujian disembunyikan saat ujian berlangsung');}
   });
+  window.addEventListener('resize',function(){if(state.enforce)checkSplitScreen();});
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',function(){if(state.enforce)checkSplitScreen();});}
   // Event window.blur tidak dipakai sebagai pelanggaran: permintaan izin kamera,
   // perpindahan fokus antara iframe dan panel kamera, serta dialog browser dapat
   // memicunya walau peserta tetap berada pada halaman ujian. Perpindahan tab yang
