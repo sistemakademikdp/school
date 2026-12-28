@@ -75,10 +75,14 @@ const GATEWAY_URL=String((window.SCHOOL_CONFIG||{}).APP_SCRIPT_URL||'').replace(
 const GATEWAY_FRAME=document.getElementById('cmsGatewayFrame');
 let gatewayQueue=Promise.resolve();
 const gatewayPending={};
+function isTrustedCmsGatewayOrigin(origin){
+  if(origin==='null')return true; // sandbox Google HTML Service dapat memakai origin opaque
+  try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||u.hostname==='googleusercontent.com'||u.hostname.endsWith('.googleusercontent.com'))}catch(e){return false}
+}
 window.addEventListener('message',function(event){
-  // HtmlService dapat mengirim dari frame sandbox bersarang, sehingga source
-  // tidak selalu sama dengan contentWindow iframe luar. Validasi origin + nonce.
-  if(event.origin!=='null'&&!/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)*googleusercontent\.com)$/i.test(event.origin))return;
+  // Respons POST dikirim oleh frame Google Apps Script bersarang. Jangan bergantung
+  // pada event.source; validasi origin Google, nonce acak yang masih menunggu, dan tipe pesan.
+  if(!isTrustedCmsGatewayOrigin(event.origin))return;
   const d=event.data||{};if(d.type!=='SMA_CMS_GATEWAY_RESULT'||!d.nonce||!gatewayPending[d.nonce])return;
   const pending=gatewayPending[d.nonce];delete gatewayPending[d.nonce];clearTimeout(pending.timer);
   if(pending.form&&pending.form.parentNode)pending.form.parentNode.removeChild(pending.form);
@@ -89,15 +93,27 @@ function $(id){return document.getElementById(id)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function api(action,p){const run=function(){return new Promise(function(resolve,reject){
   if(!GATEWAY_URL||!GATEWAY_FRAME){reject(Error('Alamat layanan SIAKAD belum dikonfigurasi. Periksa config.js.'));return;}
-  const nonce=(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'cms_'+Date.now()+'_'+Math.random().toString(36).slice(2));
-  const form=document.createElement('form');form.method='POST';form.action=GATEWAY_URL;form.target='cmsGatewayFrame';form.acceptCharset='UTF-8';form.style.display='none';
+  const nonce=(function(){try{const bytes=new Uint8Array(24);crypto.getRandomValues(bytes);return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'cms_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)}})();
+  const form=document.createElement('form');form.method='POST';form.action=GATEWAY_URL;form.target='cmsGatewayFrame';form.acceptCharset='UTF-8';form.enctype='application/x-www-form-urlencoded';form.referrerPolicy='no-referrer';form.style.display='none';
   const values={api:'cms.gateway',action:String(action||''),token:TOKEN||'',payload:JSON.stringify(p||{}),nonce:nonce};
   Object.keys(values).forEach(function(key){const input=document.createElement('input');input.type='hidden';input.name=key;input.value=values[key];form.appendChild(input);});
-  const timer=setTimeout(function(){const pending=gatewayPending[nonce];if(!pending)return;delete gatewayPending[nonce];if(form.parentNode)form.parentNode.removeChild(form);reject(Error('Server tidak memberikan jawaban dari gateway Admin Website. Pastikan Code.gs terbaru sudah di-deploy sebagai Web App (Jalankan sebagai pemilik, akses Siapa saja), lalu periksa kembali URL /exec pada config.js.'));},40000);
+  const timer=setTimeout(function(){const pending=gatewayPending[nonce];if(!pending)return;delete gatewayPending[nonce];if(form.parentNode)form.parentNode.removeChild(form);reject(Error('Layanan CMS tidak mengirim balasan. Periksa apakah deployment Apps Script terbaru sudah aktif, dijalankan sebagai pemilik, memiliki akses Siapa saja, dan URL /exec pada config.js benar.'));},40000);
   gatewayPending[nonce]={resolve:resolve,reject:reject,timer:timer,form:form};document.body.appendChild(form);
   try{form.submit();}catch(err){clearTimeout(timer);delete gatewayPending[nonce];if(form.parentNode)form.parentNode.removeChild(form);reject(Error('Tidak dapat menghubungi gateway SIAKAD: '+err.message));}
 });};const job=gatewayQueue.then(run,run);gatewayQueue=job.catch(function(){});return job;}
-function login(){const b=$('loginBtn');b.disabled=true;b.textContent='Memeriksa akun administrator…';$('msg').textContent='';api('website.admin.login',{username:$('user').value,password:$('pass').value}).then(async d=>{if(!d||!d.user||d.user.role!=='admin')throw Error('Hanya Administrator Utama SIAKAD yang dapat membuka Admin Website.');TOKEN=d.token;$('login').classList.add('hide');$('editor').classList.remove('hide');await loadSite()}).catch(e=>{$('msg').textContent=e.message;$('msg').className='status err'}).finally(()=>{b.disabled=false;b.textContent='Masuk sebagai Administrator Utama'})}
+async function login(){
+  const b=$('loginBtn');b.disabled=true;b.textContent='Memeriksa koneksi layanan…';$('msg').textContent='Menghubungi server SIAKAD…';$('msg').className='status';
+  try{
+    // Uji gateway lebih dahulu. Jika ini berhasil, pesan gagal berikutnya berasal
+    // dari autentikasi/otorisasi akun, bukan karena GitHub tidak terhubung ke server.
+    await api('publicSettings',{});
+    $('msg').textContent='Koneksi berhasil. Memeriksa akun administrator…';
+    const d=await api('website.admin.login',{username:$('user').value,password:$('pass').value});
+    if(!d||!d.user||d.user.role!=='admin')throw Error('Akun ini bukan Administrator Utama SIAKAD.');
+    TOKEN=d.token;$('login').classList.add('hide');$('editor').classList.remove('hide');await loadSite();
+  }catch(e){$('msg').textContent=e&&e.message?e.message:'Login tidak berhasil. Periksa koneksi dan akun administrator.';$('msg').className='status err'}
+  finally{b.disabled=false;b.textContent='Masuk sebagai Administrator Utama'}
+}
 async function logout(){try{if(TOKEN)await api('logout',{});}catch(e){}TOKEN='';location.href='./index.html';}
 function driveImageId(value){try{const u=new URL(String(value||''));if(!/(^|\.)drive\.google\.com$/i.test(u.hostname))return '';let id=u.searchParams.get('id')||'';const m=u.pathname.match(/\/(?:file\/d|d)\/([^/]+)/);if(!id&&m)id=m[1];return id}catch(e){return ''}}
 function safeImageUrl(value){try{const u=new URL(String(value||''));if(u.protocol!=='https:')return '';const id=driveImageId(value);return id?'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1600':u.href}catch(e){return ''}}

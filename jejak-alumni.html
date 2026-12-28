@@ -29,7 +29,7 @@
   const cfg=window.SCHOOL_CONFIG||{};let appUrl=String(cfg.APP_SCRIPT_URL||'').trim().replace(/\/+$/,'');if(appUrl&&!/\/exec$/i.test(appUrl))appUrl+='/exec';
   const content=document.getElementById('content'),search=document.getElementById('search');let records=[];
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function eduList(items){if(!Array.isArray(items)||!items.length)return '<div class="meta">Riwayat pendidikan belum dibagikan.</div>';return items.map(x=>{const year=x.yearEnd||x.year||'';return '<div class="edu"><b>'+esc(x.level||'Pendidikan')+' • '+esc(x.major||'Program studi')+'</b><small>'+esc(x.campus||'')+(year?' · Lulus '+esc(year):'')+'</small></div>'}).join('')}
+  function eduList(items){if(!Array.isArray(items)||!items.length)return '<div class="meta">Riwayat pendidikan belum dibagikan.</div>';return items.map(x=>{const year=x.yearEnd||x.year||'';const state=String(x.status||'').toLowerCase();const label=state==='ongoing'?' · Masih kuliah':(year?' · Lulus '+esc(year):(state==='graduated'?' · Sudah lulus':''));return '<div class="edu"><b>'+esc(x.level||'Pendidikan')+' • '+esc(x.major||'Program studi')+'</b><small>'+esc(x.campus||'')+label+'</small></div>'}).join('')}
   function safePhotoUrl(v){try{const u=new URL(String(v||''));return u.protocol==='https:'?u.href:''}catch(e){return ''}}
   function render(){
     const q=search.value.trim().toLowerCase();
