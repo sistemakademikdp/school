@@ -34,6 +34,46 @@
 @media(max-width:600px){.wrap{width:calc(100% - 18px)}.grid{grid-template-columns:minmax(0,1fr);gap:11px}.person{grid-template-columns:98px minmax(0,1fr);gap:11px;padding:10px;border-radius:14px;min-height:0}.person-photo{min-height:145px;height:145px;aspect-ratio:auto}.person-main{padding:1px 0}.person h3{font-size:15px}.meta{font-size:10px}.profile-tags{gap:5px;margin-top:6px}.pill{font-size:9px;padding:4px 7px}.journey-tabs{gap:4px;margin:9px 0 7px}.journey-tab{font-size:9px;padding:6px 7px}.journey-panel{max-height:132px;min-height:62px}.person-footer{display:none}.hero{padding:21px 18px}.hero h1{font-size:32px}.toolbar{gap:10px}}
 @media(max-width:360px){.person{grid-template-columns:84px minmax(0,1fr);gap:9px}.person-photo{height:126px;min-height:126px}.journey-tab{padding:5px 6px}}
 
+
+/* Logo sekolah dibatasi mengikuti kotak identitas agar tidak membesar ke seluruh halaman. */
+.nav .school-brandmark-clean{width:40px;height:40px;flex:0 0 40px;overflow:hidden}
+.nav .school-brandmark-image-clean{width:100%;height:100%;max-width:100%;max-height:100%}
+
+/* Slider hanya mengganti panel teks; foto alumni tetap diam pada kolom kiri. */
+.journey-tabs{display:none!important}
+.journey-panel{display:none!important}
+.journey-slider{min-width:0;margin-top:12px;padding-top:11px;border-top:1px solid #eeeaf4;display:flex;flex-direction:column;flex:1}
+.journey-slides{position:relative;min-width:0;min-height:132px}
+.journey-slide{min-width:0;animation:journeySlideIn .28s ease both}
+.journey-slide[hidden]{display:none!important}
+.journey-slide-kicker{font-size:9px;line-height:1.3;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#897eaa;margin-bottom:5px}
+.journey-slide h4{margin:0 0 8px;font:800 15px/1.25 'Manrope',sans-serif;color:#302b40}
+.journey-slide-body{max-height:154px;min-height:70px;overflow-y:auto;overflow-x:hidden;padding:1px 7px 5px 0;scrollbar-width:thin;scrollbar-color:#d4cde2 transparent}
+.journey-slide-body::-webkit-scrollbar{width:5px}.journey-slide-body::-webkit-scrollbar-thumb{background:#d4cde2;border-radius:8px}
+.journey-slide-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:9px;border-top:1px solid #f0edf4}
+.journey-slide-status{display:flex;align-items:center;gap:9px;min-width:0}
+.journey-slide-count{font:800 10px 'Manrope',sans-serif;color:#797287;white-space:nowrap}
+.journey-dots{display:flex;align-items:center;gap:6px}
+.journey-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#d9d4e2;cursor:pointer;transition:width .18s ease,background .18s ease}
+.journey-dot[aria-current="true"]{width:22px;border-radius:8px;background:#655b84}
+.journey-arrows{display:flex;align-items:center;gap:6px}
+.journey-arrow{width:30px;height:30px;border:1px solid #e4dfec;border-radius:9px;background:#fff;color:#4f4864;display:grid;place-items:center;font-size:15px;font-weight:900;cursor:pointer}
+.journey-arrow:hover{background:#f3f0f8;border-color:#cfc7df}
+.journey-arrow:focus-visible,.journey-dot:focus-visible{outline:3px solid #aaa0c5;outline-offset:2px}
+@keyframes journeySlideIn{from{opacity:.25;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:600px){
+  .nav .school-brandmark-clean{width:36px;height:36px;flex-basis:36px}
+  .journey-slider{margin-top:8px;padding-top:8px}
+  .journey-slides{min-height:116px}
+  .journey-slide h4{font-size:13px;margin-bottom:6px}
+  .journey-slide-kicker{font-size:8px}
+  .journey-slide-body{min-height:58px;max-height:128px;padding-right:4px}
+  .journey-slide-footer{padding-top:7px;gap:6px}
+  .journey-arrow{width:27px;height:27px;border-radius:8px}
+  .journey-slide-count{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.journey-slide{animation:none!important}.journey-dot{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -49,16 +89,42 @@
 (function(){
   'use strict';
   const cfg=window.SCHOOL_CONFIG||{};let appUrl=String(cfg.APP_SCRIPT_URL||'').trim().replace(/\/+$/,'');if(appUrl&&!/\/exec$/i.test(appUrl))appUrl+='/exec';
-  const content=document.getElementById('content'),search=document.getElementById('search');let records=[];
+  const content=document.getElementById('content'),search=document.getElementById('search');let records=[];let sliderIntervals=[];
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function focusPercent(v,fallback){const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(100,n)):fallback;}
   function eduList(items){if(!Array.isArray(items)||!items.length)return '<div class="meta">Riwayat pendidikan belum dibagikan.</div>';return items.map(x=>{const year=x.yearEnd||x.year||'';const state=String(x.status||'').toLowerCase();const label=state==='ongoing'?' · Masih kuliah':(year?' · Lulus '+esc(year):(state==='graduated'?' · Sudah lulus':''));return '<div class="edu"><b>'+esc(x.level||'Pendidikan')+' • '+esc(x.major||'Program studi')+'</b><small>'+esc(x.campus||'')+label+'</small></div>'}).join('')}
   function safePhotoUrl(v){try{const u=new URL(String(v||''));return u.protocol==='https:'?u.href:''}catch(e){return ''}}
+  function stopSliderIntervals(){sliderIntervals.forEach(function(id){window.clearInterval(id)});sliderIntervals=[];}
+  function activateJourneySlide(slider,index){
+    const slides=Array.from(slider.querySelectorAll('[data-journey-slide]'));
+    if(!slides.length)return;
+    const total=slides.length;
+    const next=((Number(index)||0)%total+total)%total;
+    slider.dataset.currentSlide=String(next);
+    slides.forEach(function(slide,i){const active=i===next;slide.hidden=!active;slide.setAttribute('aria-hidden',active?'false':'true');});
+    slider.querySelectorAll('[data-journey-to]').forEach(function(dot){dot.setAttribute('aria-current',Number(dot.getAttribute('data-journey-to'))===next?'true':'false');});
+    const count=slider.querySelector('[data-journey-count]');
+    if(count)count.textContent=String(next+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  }
+  function startJourneySliders(){
+    stopSliderIntervals();
+    const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    content.querySelectorAll('[data-journey-slider]').forEach(function(slider){
+      activateJourneySlide(slider,0);
+      if(reduceMotion)return;
+      const timer=window.setInterval(function(){
+        if(document.hidden||slider.matches(':hover')||slider.contains(document.activeElement))return;
+        const current=Number(slider.dataset.currentSlide||0);
+        activateJourneySlide(slider,current+1);
+      },7000);
+      sliderIntervals.push(timer);
+    });
+  }
   function render(){
     const q=search.value.trim().toLowerCase();
     const list=records.filter(x=>[x.nama,x.angkatan,x.tahunLulus,x.kelasSMA,x.pekerjaan,x.instansi,x.jabatan,x.bidang,x.domisili,x.pesan,x.kontribusi].concat((x.pendidikan||[]).flatMap(e=>[e.level,e.campus,e.major,e.yearEnd,e.year,e.status])).concat((x.pekerjaanRiwayat||[]).flatMap(e=>[e.activity,e.employer,e.position,e.field,e.yearStart,e.yearEnd])).join(' ').toLowerCase().includes(q));
     document.getElementById('total').textContent=records.length;
-    if(!list.length){content.className='empty';content.innerHTML=records.length?'Tidak ada alumni yang cocok dengan pencarian.':'Belum ada alumni yang disetujui untuk menampilkan jejaknya. Jadilah salah satu alumni pertama yang berbagi cerita.';return}
+    if(!list.length){stopSliderIntervals();content.className='empty';content.innerHTML=records.length?'Tidak ada alumni yang cocok dengan pencarian.':'Belum ada alumni yang disetujui untuk menampilkan jejaknya. Jadilah salah satu alumni pertama yang berbagi cerita.';return}
     content.className='grid';
     content.innerHTML=list.map((x,index)=>{
       const jobs=Array.isArray(x.pekerjaanRiwayat)?x.pekerjaanRiwayat:[];
@@ -72,10 +138,27 @@
       const key='alumniCard'+index;
       const education=eduList(x.pendidikan);
       const message=pesan?'<div class="message-box"><p>'+esc(pesan)+'</p></div>':'<div class="meta">Belum ada pesan untuk almamater.</div>';
-      return '<article class="person">'+photoHtml+'<div class="person-main"><header class="person-heading"><div><h3>'+esc(x.nama)+'</h3><div class="meta">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div></div></header><div class="journey-tabs" role="tablist" aria-label="Informasi alumni"><button type="button" class="journey-tab" data-journey-card="'+key+'" data-journey-tab="edu" aria-selected="true">Pendidikan</button><button type="button" class="journey-tab" data-journey-card="'+key+'" data-journey-tab="job" aria-selected="false">Pekerjaan</button><button type="button" class="journey-tab" data-journey-card="'+key+'" data-journey-tab="message" aria-selected="false">Pesan</button></div><div class="journey-panel" data-journey-panel="'+key+'-edu">'+education+'</div><div class="journey-panel" data-journey-panel="'+key+'-job" hidden>'+jobsHtml+(x.domisili?'<div class="meta" style="margin-top:6px">Domisili: '+esc(x.domisili)+'</div>':'')+'</div><div class="journey-panel" data-journey-panel="'+key+'-message" hidden>'+message+'</div><div class="person-footer"><span class="meta">Cerita lintas angkatan</span><span class="meta">SMA Dharma Pancasila Medan</span></div></div></article>';
+      const jobsWithAddress=jobsHtml+(x.domisili?'<div class="meta" style="margin-top:6px">Domisili: '+esc(x.domisili)+'</div>':'');
+      const slides=[
+        '<section class="journey-slide" data-journey-slide="0" aria-hidden="false"><div class="journey-slide-kicker">01 • RIWAYAT PENDIDIKAN</div><h4>Perjalanan Pendidikan</h4><div class="journey-slide-body">'+education+'</div></section>',
+        '<section class="journey-slide" data-journey-slide="1" aria-hidden="true" hidden><div class="journey-slide-kicker">02 • RIWAYAT KARIER</div><h4>Perjalanan Pekerjaan</h4><div class="journey-slide-body">'+jobsWithAddress+'</div></section>',
+        '<section class="journey-slide" data-journey-slide="2" aria-hidden="true" hidden><div class="journey-slide-kicker">03 • PESAN UNTUK ALMAMATER</div><h4>Pesan dan Kesan</h4><div class="journey-slide-body">'+message+'</div></section>'
+      ].join('');
+      const dots=['Pendidikan','Pekerjaan','Pesan'].map(function(label,i){return '<button type="button" class="journey-dot" data-journey-to="'+i+'" aria-label="Tampilkan slide '+label+'" aria-current="'+(i===0?'true':'false')+'"></button>'}).join('');
+      return '<article class="person" data-alumni-card="'+key+'">'+photoHtml+'<div class="person-main"><header class="person-heading"><div><h3>'+esc(x.nama)+'</h3><div class="meta">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div></div></header><section class="journey-slider" data-journey-slider data-current-slide="0" role="region" aria-roledescription="carousel" aria-label="Riwayat alumni '+esc(x.nama)+'"><div class="journey-slides" aria-live="polite">'+slides+'</div><div class="journey-slide-footer"><div class="journey-slide-status"><span class="journey-slide-count" data-journey-count>01 / 03</span><div class="journey-dots">'+dots+'</div></div><div class="journey-arrows"><button type="button" class="journey-arrow" data-journey-action="prev" aria-label="Informasi sebelumnya">‹</button><button type="button" class="journey-arrow" data-journey-action="next" aria-label="Informasi berikutnya">›</button></div></div></section><div class="person-footer"><span class="meta">Cerita lintas angkatan</span><span class="meta">SMA Dharma Pancasila Medan</span></div></div></article>';
     }).join('');
+    startJourneySliders();
   }
-  content.addEventListener('click',function(event){const button=event.target.closest('[data-journey-tab]');if(!button)return;const card=button.getAttribute('data-journey-card'),tab=button.getAttribute('data-journey-tab');content.querySelectorAll('[data-journey-card="'+card+'"]').forEach(function(b){b.setAttribute('aria-selected',b===button?'true':'false')});content.querySelectorAll('[data-journey-panel^="'+card+'-"]').forEach(function(panel){panel.hidden=!panel.getAttribute('data-journey-panel').endsWith('-'+tab)});});
+  content.addEventListener('click',function(event){
+    const button=event.target.closest('[data-journey-action],[data-journey-to]');
+    if(!button)return;
+    const slider=button.closest('[data-journey-slider]');
+    if(!slider)return;
+    const current=Number(slider.dataset.currentSlide||0);
+    if(button.hasAttribute('data-journey-to'))activateJourneySlide(slider,Number(button.getAttribute('data-journey-to')));
+    else activateJourneySlide(slider,current+(button.getAttribute('data-journey-action')==='prev'?-1:1));
+  });
+
   window.__renderAlumniJourney=function(data){if(!Array.isArray(data)){records=[];content.className='error';content.textContent='Data jejak alumni belum dapat dimuat.';return}records=data;render()};
   search.addEventListener('input',render);
   if(!appUrl){content.className='error';content.textContent='Layanan data alumni belum dikonfigurasi. Hubungi administrator website.';return}
