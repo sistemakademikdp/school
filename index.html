@@ -359,6 +359,73 @@ main.wrap{padding-bottom:10px}
 }
 
 </style>
+
+<style id="learning-experience-reference-mosaic">
+/* Learning Experience photo collage follows the school reference: upper-left, mid-right, lower-left. */
+.learning.learning-classic-explore .learning-photos{
+  position:relative!important;display:block!important;isolation:isolate;
+  width:100%;height:430px!important;min-height:430px!important;
+  padding:8px!important;margin:0!important;overflow:hidden;
+  grid-template-columns:none!important;grid-template-rows:none!important;
+  background:transparent;
+}
+.learning.learning-classic-explore .learning-photos .photo-card{
+  position:absolute!important;display:block!important;margin:0!important;
+  min-width:0!important;min-height:0!important;height:auto!important;
+  overflow:hidden;border-radius:17px!important;
+  box-shadow:0 8px 22px rgba(20,43,76,.10);
+}
+/* Learning experiences: image one sits in the upper-middle of the collage, not full-height. */
+.learning.learning-classic-explore .learning-photos .photo-card:first-child{
+  left:17%!important;top:1%!important;right:auto!important;bottom:auto!important;
+  width:43%!important;height:45%!important;grid-column:auto!important;grid-row:auto!important;
+}
+.learning.learning-classic-explore .learning-photos .photo-card:nth-child(2){
+  right:0!important;top:19%!important;left:auto!important;bottom:auto!important;
+  width:38%!important;height:51%!important;grid-column:auto!important;grid-row:auto!important;
+}
+.learning.learning-classic-explore .learning-photos .photo-card:nth-child(3){
+  left:0!important;bottom:0!important;right:auto!important;top:auto!important;
+  width:59%!important;height:48%!important;grid-column:auto!important;grid-row:auto!important;
+}
+.learning.learning-classic-explore .learning-photos .photo-card img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  max-width:none!important;max-height:none!important;object-fit:cover;
+}
+.learning.learning-classic-explore .learning-photos .photo-card .photo-tag{
+  left:8px!important;bottom:8px!important;max-width:calc(100% - 16px)!important;
+  padding:5px 8px!important;font-size:8px!important;line-height:1.2!important;
+}
+@media(max-width:900px){
+  .learning.learning-classic-explore .learning-photos{height:390px!important;min-height:390px!important}
+}
+@media(max-width:600px){
+  .learning.learning-classic-explore .learning-photos{
+    height:clamp(270px,82vw,340px)!important;min-height:270px!important;
+    padding:6px!important;gap:0!important;
+  }
+  .learning.learning-classic-explore .learning-photos .photo-card{border-radius:12px!important}
+  .learning.learning-classic-explore .learning-photos .photo-card:first-child{
+    left:17%!important;top:0!important;width:44%!important;height:45%!important;
+  }
+  .learning.learning-classic-explore .learning-photos .photo-card:nth-child(2){
+    right:0!important;top:19%!important;width:39%!important;height:51%!important;
+  }
+  .learning.learning-classic-explore .learning-photos .photo-card:nth-child(3){
+    left:0!important;bottom:0!important;width:59%!important;height:48%!important;
+  }
+  .learning.learning-classic-explore .learning-photos .photo-card .photo-tag{
+    left:5px!important;bottom:5px!important;max-width:calc(100% - 10px)!important;
+    padding:4px 6px!important;font-size:7px!important;
+  }
+}
+@media(max-width:360px){
+  .learning.learning-classic-explore .learning-photos{height:270px!important;min-height:270px!important}
+  .learning.learning-classic-explore .learning-photos .photo-card .photo-tag{font-size:6.5px!important;padding:3px 5px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -410,7 +477,7 @@ main.wrap{padding-bottom:10px}
 
   <section class="section reveal" id="pembelajaran"><div class="section-head"><span class="eyebrow">Pembelajaran dan pengembangan diri</span><h2 id="experienceHeading">Pengalaman belajar yang diperkaya</h2><p id="experienceIntro">Ruang bagi peserta didik untuk belajar, bereksplorasi, berkarya, dan mengembangkan potensinya.</p></div>
     <div class="frame learning learning-classic-explore"><div class="learning-copy"><span class="eyebrow">Explore your potential</span><h2 id="programHeading">Program dan pengalaman belajar</h2><p id="programIntro">Kegiatan pembelajaran dan pengembangan diri yang mendukung minat, bakat, serta kompetensi peserta didik.</p><div class="program-list" id="programList"><div class="program-item"><i class="program-dot"></i>Pembelajaran berbasis proyek</div><div class="program-item"><i class="program-dot"></i>Literasi dan numerasi</div><div class="program-item"><i class="program-dot"></i>Sains dan teknologi</div><div class="program-item"><i class="program-dot"></i>Seni, olahraga, dan kreativitas</div></div></div>
-      <div class="learning-photos"><div class="photo-card"><img id="programPhoto1" alt="Kegiatan program sekolah" hidden><span class="photo-tag">Learning experiences</span></div><div class="photo-card"><img id="programPhoto2" alt="Kegiatan peserta didik" hidden><span class="photo-tag">Creative learning</span></div><div class="photo-card"><img id="programPhoto3" alt="Aktivitas sekolah" hidden><span class="photo-tag">School activities</span></div></div></div>
+      <div class="learning-photos"><div class="photo-card"><img id="programPhoto1" alt="Pengalaman belajar peserta didik" hidden><span class="photo-tag">Learning experiences</span></div><div class="photo-card"><img id="programPhoto2" alt="Kegiatan peserta didik" hidden><span class="photo-tag">Creative learning</span></div><div class="photo-card"><img id="programPhoto3" alt="Aktivitas sekolah" hidden><span class="photo-tag">School activities</span></div></div></div>
   </section>
 
   <section class="section reveal" id="keunggulan"><div class="section-head"><span class="eyebrow">Beyond the curriculum</span><h2 id="strengthHeading">Lebih dari sekadar kurikulum</h2><p>Pengembangan peserta didik yang memperhatikan proses belajar, karakter, potensi, dan lingkungan yang positif.</p></div>

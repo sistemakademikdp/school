@@ -158,7 +158,7 @@ body{background:linear-gradient(180deg,#eaf2ff 0,#f6f9fd 340px,#f4f7fb 100%);col
     }).join('');
     startJourneySliders();
   }
-  window.__renderAlumniJourney=function(data){if(!Array.isArray(data)){records=[];content.className='error';content.textContent='Data jejak alumni belum dapat dimuat.';return}records=data;render()};
+  window.__renderAlumniJourney=function(data){if(!Array.isArray(data)){records=[];content.className='error';content.textContent='Data jejak alumni belum dapat dimuat.';return}records=data.slice().sort(function(a,b){const ya=parseInt(String(a.tahunLulus||'').slice(0,4),10)||0,yb=parseInt(String(b.tahunLulus||'').slice(0,4),10)||0;return (yb-ya)||String(a.nama||'').localeCompare(String(b.nama||''),'id')});render()};
   search.addEventListener('input',render);
   if(!appUrl){content.className='error';content.textContent='Layanan data alumni belum dikonfigurasi. Hubungi administrator website.';return}
   const script=document.createElement('script');script.src=appUrl+'?api=alumni.public&callback=__renderAlumniJourney';script.async=true;script.onerror=function(){content.className='error';content.textContent='Koneksi data alumni gagal. Muat ulang halaman atau coba beberapa saat lagi.'};document.head.appendChild(script);
