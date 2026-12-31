@@ -107,7 +107,7 @@ body{background:linear-gradient(180deg,#eaf2ff 0,#f6f9fd 340px,#f4f7fb 100%);col
     if(!Array.isArray(items)||!items.length)return '<div class="profile-overview-item"><span>Informasi pendidikan belum dibagikan.</span></div>';
     const chosen=items.filter(x=>x&&((x.campus||x.major||x.level))).slice(-2);
     if(!chosen.length)return '<div class="profile-overview-item"><span>Informasi pendidikan belum dibagikan.</span></div>';
-    return chosen.map(x=>{const status=String(x.status||'').toLowerCase()==='ongoing'?'Masih kuliah':(String(x.status||'').toLowerCase()==='graduated'||x.yearEnd||x.year?'Lulus':'');return '<div class="profile-overview-item"><b>'+esc([x.level,x.major].filter(Boolean).join(' · ')||'Pendidikan')+'</b><span>'+esc(x.campus||'')+(status?' · '+status:'')+'</span></div>'}).join('');
+    return chosen.map(x=>'<div class="profile-overview-item"><b>'+esc([x.level,x.major].filter(Boolean).join(' · ')||'Pendidikan')+'</b><span>'+esc(x.campus||'')+'</span></div>').join('');
   }
   function compactJobs(items){
     if(!Array.isArray(items)||!items.length)return '<div class="profile-overview-item"><span>Informasi pekerjaan belum dibagikan.</span></div>';
@@ -146,7 +146,7 @@ body{background:linear-gradient(180deg,#eaf2ff 0,#f6f9fd 340px,#f4f7fb 100%);col
       const fx=focusPercent(photo&&photo.focusX,50),fy=focusPercent(photo&&photo.focusY,50),fit=photo&&photo.fit==='cover'?'cover':'contain',mfx=focusPercent(photo&&photo.mobileFocusX,fx),mfy=focusPercent(photo&&photo.mobileFocusY,fy),mfit=photo&&photo.mobileFit==='cover'?'cover':'contain',dz=Math.max(1,Math.min(3,Number(photo&&photo.desktopZoom)||1)),mz=Math.max(1,Math.min(3,Number(photo&&photo.mobileZoom)||1)),dpx=Number(photo&&photo.desktopPanX)||0,dpy=Number(photo&&photo.desktopPanY)||0,mpx=Number(photo&&photo.mobilePanX)||0,mpy=Number(photo&&photo.mobilePanY)||0;
       const photoHtml=photoUrl?'<div class="person-photo"><img src="'+esc(photoUrl)+'" style="--alumni-fit:'+fit+';--alumni-x:'+fx+'%;--alumni-y:'+fy+'%;--alumni-zoom:'+dz+';--alumni-pan-x:'+dpx+'%;--alumni-pan-y:'+dpy+'%;--alumni-mobile-fit:'+mfit+';--alumni-mobile-x:'+mfx+'%;--alumni-mobile-y:'+mfy+'%;--alumni-mobile-zoom:'+mz+';--alumni-mobile-pan-x:'+mpx+'%;--alumni-mobile-pan-y:'+mpy+'%" alt="Foto '+esc(x.nama)+'" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="person-photo"><div class="photo-fallback">'+esc((x.nama||'DP').trim().slice(0,1).toUpperCase())+'</div></div>';
       const classLabel=x.kelasXII||x.kelasSMA||'';
-      const tags=(x.tahunLulus?'<span class="pill">Lulus SMA '+esc(x.tahunLulus)+'</span>':'')+(classLabel?'<span class="pill purple">Kelas '+esc(classLabel.replace(/^XII:\s*/i,''))+'</span>':'');
+      const tags=classLabel?'<span class="pill purple">Kelas '+esc(classLabel.replace(/^XII:\s*/i,''))+'</span>':'';
       const message=x.pesan||x.kontribusi||'';
       const identity='<div class="identity-panel"><div class="identity-name">'+esc(x.nama||'Alumni Dharma Pancasila')+'</div><div class="identity-school">Alumni SMA Dharma Pancasila Medan</div><div class="profile-tags">'+tags+'</div><div class="profile-overview"><div class="profile-overview-group"><span class="profile-overview-label">Pendidikan</span>'+education+'</div><div class="profile-overview-group"><span class="profile-overview-label">Pekerjaan</span>'+work+'</div></div></div>';
       const messageHtml=message?'<div class="message-box"><p>'+esc(message)+'</p></div>':'<div class="meta">Belum ada pesan dan kesan yang dibagikan.</div>';
