@@ -315,6 +315,50 @@ main.wrap{padding-bottom:10px}
 @media(prefers-reduced-motion:reduce){.hero-corner-dot{animation:none}.scroll-reveal{opacity:1;transform:none;transition:none;will-change:auto}}
 
 </style>
+<style id="explore-classic-design-1">
+
+/* Explore Your Potential — pulihkan komposisi mosaik desain awal (desktop dan mobile). */
+.learning.learning-classic-explore{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px;align-items:stretch;padding:12px;}
+.learning-classic-explore .learning-copy{min-width:0;padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:center;}
+.learning-classic-explore .learning-copy h2{font-size:clamp(27px,3vw,38px);line-height:1.1;margin:13px 0 10px;letter-spacing:-.045em;}
+.learning-classic-explore .learning-copy p{max-width:520px;font-size:13px;line-height:1.75;margin:0;color:#687991;}
+.learning-classic-explore .program-list{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px;}
+.learning-classic-explore .program-item{min-height:48px;padding:11px 14px;border-radius:12px;line-height:1.4;font-size:12px;}
+.learning-classic-explore .learning-photos{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:11px;padding:8px;min-width:0;height:430px;min-height:430px;align-items:stretch;}
+.learning-classic-explore .photo-card{position:relative;display:block;min-width:0;min-height:0;height:100%;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#dce9f7,#e7f2e8);isolation:isolate;}
+.learning-classic-explore .photo-card:first-child{grid-column:1;grid-row:1 / span 2;}
+.learning-classic-explore .photo-card:nth-child(2){grid-column:2;grid-row:1;}
+.learning-classic-explore .photo-card:nth-child(3){grid-column:2;grid-row:2;}
+.learning-classic-explore .photo-card img{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;object-fit:cover;object-position:50% 50%;transform-origin:center center;}
+.learning-classic-explore .photo-card img[hidden]{display:none!important;}
+.learning-classic-explore .photo-card .photo-tag{position:absolute;z-index:2;left:11px;bottom:11px;max-width:calc(100% - 22px);padding:7px 11px;border:1px solid rgba(255,255,255,.8);border-radius:99px;background:rgba(255,255,255,.94);color:#18365f;font-size:9px;font-weight:900;line-height:1.25;box-shadow:0 5px 18px rgba(8,30,60,.12);white-space:normal;}
+@media(max-width:900px){
+ .learning.learning-classic-explore{grid-template-columns:minmax(0,1fr);gap:8px;}
+ .learning-classic-explore .learning-copy{padding:24px 23px 13px;}
+ .learning-classic-explore .learning-photos{height:clamp(320px,52vw,430px);min-height:320px;}
+}
+@media(max-width:600px){
+ .learning.learning-classic-explore{padding:9px;gap:5px;border-radius:18px;}
+ .learning-classic-explore .learning-copy{padding:21px 15px 12px;}
+ .learning-classic-explore .learning-copy h2{font-size:clamp(25px,7.4vw,32px);line-height:1.12;margin:10px 0 8px;}
+ .learning-classic-explore .learning-copy p{font-size:12px;line-height:1.65;}
+ .learning-classic-explore .program-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:13px;}
+ .learning-classic-explore .program-item{min-height:48px;padding:9px 10px;font-size:10px;line-height:1.35;gap:7px;border-radius:10px;}
+ .learning-classic-explore .program-dot{width:7px;height:7px;}
+ .learning-classic-explore .learning-photos{height:clamp(260px,78vw,335px);min-height:260px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;padding:7px;}
+ .learning-classic-explore .photo-card{border-radius:12px;}
+ .learning-classic-explore .photo-card:first-child{grid-column:1;grid-row:1 / span 2;}
+ .learning-classic-explore .photo-card:nth-child(2){grid-column:2;grid-row:1;}
+ .learning-classic-explore .photo-card:nth-child(3){grid-column:2;grid-row:2;}
+ .learning-classic-explore .photo-card .photo-tag{left:7px;bottom:7px;max-width:calc(100% - 14px);padding:5px 7px;font-size:8px;}
+}
+@media(max-width:360px){
+ .learning-classic-explore .learning-photos{height:250px;min-height:250px;gap:6px;padding:5px;}
+ .learning-classic-explore .program-item{font-size:9px;padding:8px;}
+ .learning-classic-explore .photo-card .photo-tag{font-size:7px;}
+}
+
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -365,14 +409,8 @@ main.wrap{padding-bottom:10px}
   </section>
 
   <section class="section reveal" id="pembelajaran"><div class="section-head"><span class="eyebrow">Pembelajaran dan pengembangan diri</span><h2 id="experienceHeading">Pengalaman belajar yang diperkaya</h2><p id="experienceIntro">Ruang bagi peserta didik untuk belajar, bereksplorasi, berkarya, dan mengembangkan potensinya.</p></div>
-    <div class="frame learning learning-showcase">
-      <div class="learning-copy"><div class="learning-copy-main"><span class="eyebrow">Explore your potential</span><h2 id="programHeading">Program dan pengalaman belajar</h2><p id="programIntro">Program belajar yang membantu peserta didik mengenali minat, mengasah bakat, dan membangun keterampilan masa depan.</p></div><div class="program-list" id="programList"><div class="program-item"><i class="program-dot"></i>Pembelajaran berbasis proyek</div><div class="program-item"><i class="program-dot"></i>Literasi dan numerasi</div><div class="program-item"><i class="program-dot"></i>Sains dan teknologi</div><div class="program-item"><i class="program-dot"></i>Seni, olahraga, dan kreativitas</div></div></div>
-      <div class="learning-photos learning-feature-list">
-        <article class="photo-card learning-feature"><div class="learning-feature-photo"><img id="programPhoto1" alt="Pembelajaran berbasis proyek" hidden></div><div class="learning-feature-copy"><span class="learning-feature-kicker">01 · PROJECT LEARNING</span><h3>Belajar melalui pengalaman</h3><p>Belajar dengan mencoba, bekerja sama, dan menghasilkan karya nyata.</p></div></article>
-        <article class="photo-card learning-feature"><div class="learning-feature-photo"><img id="programPhoto2" alt="Kegiatan literasi dan kreativitas" hidden></div><div class="learning-feature-copy"><span class="learning-feature-kicker">02 · CREATIVE LEARNING</span><h3>Ruang untuk kreativitas</h3><p>Mengembangkan ide, komunikasi, dan kreativitas melalui kegiatan yang beragam.</p></div></article>
-        <article class="photo-card learning-feature"><div class="learning-feature-photo"><img id="programPhoto3" alt="Aktivitas sains dan teknologi" hidden></div><div class="learning-feature-copy"><span class="learning-feature-kicker">03 · SCIENCE & TECHNOLOGY</span><h3>Siap menghadapi masa depan</h3><p>Membangun rasa ingin tahu, nalar kritis, dan kecakapan digital.</p></div></article>
-      </div>
-    </div>
+    <div class="frame learning learning-classic-explore"><div class="learning-copy"><span class="eyebrow">Explore your potential</span><h2 id="programHeading">Program dan pengalaman belajar</h2><p id="programIntro">Kegiatan pembelajaran dan pengembangan diri yang mendukung minat, bakat, serta kompetensi peserta didik.</p><div class="program-list" id="programList"><div class="program-item"><i class="program-dot"></i>Pembelajaran berbasis proyek</div><div class="program-item"><i class="program-dot"></i>Literasi dan numerasi</div><div class="program-item"><i class="program-dot"></i>Sains dan teknologi</div><div class="program-item"><i class="program-dot"></i>Seni, olahraga, dan kreativitas</div></div></div>
+      <div class="learning-photos"><div class="photo-card"><img id="programPhoto1" alt="Kegiatan program sekolah" hidden><span class="photo-tag">Learning experiences</span></div><div class="photo-card"><img id="programPhoto2" alt="Kegiatan peserta didik" hidden><span class="photo-tag">Creative learning</span></div><div class="photo-card"><img id="programPhoto3" alt="Aktivitas sekolah" hidden><span class="photo-tag">School activities</span></div></div></div>
   </section>
 
   <section class="section reveal" id="keunggulan"><div class="section-head"><span class="eyebrow">Beyond the curriculum</span><h2 id="strengthHeading">Lebih dari sekadar kurikulum</h2><p>Pengembangan peserta didik yang memperhatikan proses belajar, karakter, potensi, dan lingkungan yang positif.</p></div>
