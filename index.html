@@ -203,6 +203,9 @@ main.wrap{padding-bottom:10px}
 @media(prefers-reduced-motion:reduce){.hero-photo img,.homepage-card{transition:none!important}.homepage-card[href]:hover{transform:none}}
 
 
+/* Page-level CMS status: visible only while school content is being fetched. */
+#siteLoading.site-loading:not(.is-hidden){display:flex!important;opacity:1;visibility:visible;transform:none}
+#siteLoading.site-loading.is-hidden{display:none!important;visibility:hidden}
 /* =========================================================
    HERO DOTS + LOADING • NO TEXT OR BUTTON OVER PHOTO
    ========================================================= */
@@ -472,7 +475,7 @@ main.wrap{padding-bottom:10px}
 </div></header>
 <main class="wrap" id="beranda">
   <div id="konfigurasi"><div id="configError" class="notice"></div></div>
-  <div id="siteLoading" class="site-loading" role="status" aria-live="polite"><span class="site-loading-spinner"></span><span>Memuat informasi sekolah</span><span class="site-loading-dots"><i></i><i></i><i></i></span></div>
+  <div id="siteLoading" class="site-loading" role="status" aria-live="polite" aria-atomic="true"><span class="site-loading-spinner" aria-hidden="true"></span><span>Memuat informasi sekolah</span><span class="site-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
   <div id="loadNotice" class="notice">Konten terbaru belum dapat dimuat dari server. Informasi dasar sekolah tetap ditampilkan.</div>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-copy">
@@ -681,8 +684,13 @@ startSchoolSlides(d);setImage('approachPhoto','approachPhotoWrap',d.pendekatanFo
 const phone=String(d.kontak||'').trim();if(phone){setText('phoneLink',phone);setLink('phoneLink','tel:'+phone.replace(/[^0-9+]/g,''))}const email=String(d.email||'').trim();if(email){setText('emailLink',email);setLink('emailLink','mailto:'+email)}const official=safeHttps(d.websiteSekolah)||'https://www.dharmapancasila.sch.id/';['websiteText','officialLink'].forEach(id=>setLink(id,official));setText('websiteText',official.replace(/^https:\/\//,'').replace(/\/$/,''));const mainColor=String(d.warnaUtama||'').trim(),accent=String(d.warnaAksen||'').trim();if(/^#[0-9a-f]{6}$/i.test(mainColor))document.documentElement.style.setProperty('--lav',mainColor);if(/^#[0-9a-f]{6}$/i.test(accent))document.documentElement.style.setProperty('--yellow',accent)}
 render(DEFAULTS);
 let SCHOOL_CONTENT_RECEIVED=false;
-window.__schoolContent=function(data){SCHOOL_CONTENT_RECEIVED=true;render(data);const loading=el('siteLoading');if(loading)loading.classList.add('is-hidden');const notice=el('loadNotice');if(notice)notice.style.display='none'};
-if(appUrl){const script=document.createElement('script');script.src=appUrl+'?api=website.public&callback=__schoolContent&_='+Date.now();script.async=true;script.onerror=()=>{if(!SCHOOL_CONTENT_RECEIVED){const loading=el('siteLoading');if(loading)loading.classList.add('is-hidden');el('loadNotice').style.display='block'}};document.head.appendChild(script);setTimeout(function(){if(!SCHOOL_CONTENT_RECEIVED){const loading=el('siteLoading');if(loading)loading.classList.add('is-hidden');el('loadNotice').style.display='block'}},12000)}else{const loading=el('siteLoading');if(loading)loading.classList.add('is-hidden')}
+let SCHOOL_CONTENT_REQUEST_TIMER=null;
+let SCHOOL_CONTENT_REQUEST_SCRIPT=null;
+function setSchoolContentLoading(active){const loading=el('siteLoading');if(!loading)return;if(active){loading.classList.remove('is-hidden');loading.style.display='flex';loading.setAttribute('aria-busy','true')}else{loading.classList.add('is-hidden');loading.style.display='none';loading.setAttribute('aria-busy','false')}}
+function finishSchoolContentLoading(){setSchoolContentLoading(false);if(SCHOOL_CONTENT_REQUEST_TIMER){clearTimeout(SCHOOL_CONTENT_REQUEST_TIMER);SCHOOL_CONTENT_REQUEST_TIMER=null}}
+if(appUrl){setSchoolContentLoading(true)}else{setSchoolContentLoading(false)}
+window.__schoolContent=function(data){SCHOOL_CONTENT_RECEIVED=true;render(data);finishSchoolContentLoading();const notice=el('loadNotice');if(notice)notice.style.display='none'};
+if(appUrl){SCHOOL_CONTENT_REQUEST_SCRIPT=document.createElement('script');SCHOOL_CONTENT_REQUEST_SCRIPT.src=appUrl+'?api=website.public&callback=__schoolContent&_='+Date.now();SCHOOL_CONTENT_REQUEST_SCRIPT.async=true;SCHOOL_CONTENT_REQUEST_SCRIPT.onerror=()=>{if(!SCHOOL_CONTENT_RECEIVED){finishSchoolContentLoading();const notice=el('loadNotice');if(notice)notice.style.display='block'}};document.head.appendChild(SCHOOL_CONTENT_REQUEST_SCRIPT);SCHOOL_CONTENT_REQUEST_TIMER=setTimeout(function(){if(!SCHOOL_CONTENT_RECEIVED){finishSchoolContentLoading();const notice=el('loadNotice');if(notice)notice.style.display='block'}},12000)}else{const notice=el('configError');if(notice)notice.style.display='block'}
 const menu=el('menuToggle'),nav=el('navLinks');if(menu&&nav)menu.addEventListener('click',()=>nav.classList.toggle('open'));if(nav)nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
 if('IntersectionObserver'in window){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','is-visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
