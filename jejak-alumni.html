@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d3cde8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b49b7">
 <title>Jejak Alumni | SMA Dharma Pancasila Medan</title><link id="schoolFavicon" rel="icon">
 <script src="./config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -37,6 +37,26 @@ body{margin:0;background:linear-gradient(180deg,#e7e2f1 0,#f5f3f9 300px,#f6f5f8 
 @media(max-width:760px){.person-photo img{object-fit:var(--alumni-mobile-fit,var(--alumni-fit,contain));object-position:var(--alumni-mobile-x,50%) var(--alumni-mobile-y,50%);transform:translate3d(var(--alumni-mobile-pan-x,0%),var(--alumni-mobile-pan-y,0%),0) scale(var(--alumni-mobile-zoom,1))}}
 @media(max-width:420px){.person{grid-template-columns:88px minmax(0,1fr);gap:9px;height:218px;min-height:218px;padding:8px}.person-photo{height:200px;max-height:200px}.person-main{height:200px}.identity-name{font-size:16px}.identity-school{font-size:10px}.journey-slide h4{font-size:13px}.journey-slide-body{font-size:10px}.journey-dots{gap:4px}.journey-dot{width:6px;height:6px}.journey-dot[aria-current="true"]{width:16px}.journey-slide-count{font-size:8px}.journey-arrows{gap:4px}.journey-arrow{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.journey-slide{animation:none!important}.journey-dot{transition:none!important}}
+
+/* BLUE / WHITE / YELLOW SCHOOL EXPERIENCE — aligned with homepage */
+:root{--alumni-bg:#071b43;--alumni-card:#0a285e;--alumni-card2:#103a80;--alumni-line:#28508d;--alumni-gold:#ffdf35;--alumni-white:#fff;--alumni-muted:#d6e5ff;--ink:#102344;--muted:#708097;--purple:#0b4db8}
+body{background:linear-gradient(180deg,#eaf2ff 0,#f6f9fd 340px,#f4f7fb 100%);color:#122341;font-family:'DM Sans',sans-serif}
+.wrap{width:min(1220px,calc(100% - 44px))}
+.top{padding:12px 0;background:linear-gradient(120deg,#0643a4,#0b55c4 62%,#073b91)}
+.nav{border:1px solid #e1eaf5;border-radius:13px;box-shadow:0 9px 28px rgba(1,25,73,.14);padding:10px 15px;background:#fff}
+.brand{color:#10274e}.brand span:last-child{font-weight:900;font-size:13px}.mark{border:0!important;background:transparent!important}
+.nav>a:last-child{padding:10px 14px;border-radius:9px;background:#0b4db8;color:#fff!important;font-size:11px!important}
+.hero{margin:14px 0 21px;border:0;border-radius:21px;background:radial-gradient(circle at 90% 5%,rgba(70,139,245,.3),transparent 25%),linear-gradient(132deg,#061735 0%,#08285f 57%,#0b4db8 100%);box-shadow:0 17px 40px rgba(4,35,89,.17);padding:clamp(25px,4vw,42px);color:#fff}
+.hero .eyebrow{color:#ffdf35}.hero h1{color:#fff;font-size:clamp(31px,4.5vw,48px)}.hero p{color:#dbe8ff;font-size:13px;line-height:1.8}
+.toolbar{align-items:flex-end;margin:26px 0 15px}.toolbar h2{font:800 22px 'Manrope',sans-serif;color:#102b58}.toolbar input{border-color:#dce7f5;border-radius:11px;box-shadow:0 5px 16px rgba(18,58,106,.04)}.toolbar input:focus{border-color:#3b83df;box-shadow:0 0 0 3px rgba(32,111,212,.12)}
+.stats{gap:8px}.stat{border-color:#dfe9f5;border-radius:11px;box-shadow:0 5px 15px rgba(16,52,99,.04)}.stat b{color:#0b4db8}.stat span{color:#74839a}
+.person{background:linear-gradient(116deg,#061735 0%,#09295f 62%,#0c469e 100%);border:1px solid #21477f;border-radius:17px;box-shadow:0 13px 30px rgba(5,31,78,.15)}
+.person-photo{border-color:rgba(255,255,255,.22);background:#0d2b62;border-radius:12px}.photo-fallback{background:linear-gradient(145deg,#0b4db8,#061735);color:#ffdf35}
+.person-main{color:#fff}.journey-slider{border-color:rgba(255,255,255,.18)}.journey-slide-kicker{color:#ffdf35}.journey-slide h4{color:#fff}.journey-slide-body{color:#eef5ff;scrollbar-color:#ffdf35 transparent}.journey-slide-body .meta,.identity-school{color:#c4d7f7}.journey-slide-body .edu{border-left-color:#ffdf35}.journey-slide-body .edu b{color:#fff}.journey-slide-body .edu small{color:#c4d7f7}.journey-slide-body .job,.journey-slide-body .message-box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#f2f7ff}.journey-slide-body .job b{color:#fff}.journey-slide-body .message-box p{color:#f2f7ff}.identity-name{color:#fff}.pill{background:rgba(255,223,53,.14);border-color:rgba(255,223,53,.35);color:#ffdf35}.pill.purple{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#e5efff}
+.journey-slide-footer{border-color:rgba(255,255,255,.17)}.journey-slide-count{color:#ffdf35}.journey-dot{background:#5c79a8}.journey-dot[aria-current=true]{background:#ffdf35}.journey-arrow{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24);color:#ffdf35}.journey-arrow:hover{background:rgba(255,255,255,.17);border-color:#ffdf35}
+.empty,.loading,.error{border-color:#dce7f5;color:#687b95;box-shadow:0 8px 25px rgba(16,52,99,.045)}.btn{background:#0b4db8;border-radius:9px}.foot{color:#75849b}.foot a{color:#0b4db8;font-weight:800}
+@media(max-width:760px){.wrap{width:calc(100% - 24px)}.top{padding:9px 0}.nav{border-radius:11px}.brand span:last-child{font-size:11px}.nav>a:last-child{padding:8px 10px;font-size:9px!important}.hero{border-radius:16px;padding:22px 18px}.toolbar{margin-top:21px}.person{border-radius:14px;gap:10px;padding:9px}.person-photo{border-radius:9px}.journey-arrow{background:rgba(255,255,255,.1)}.journey-slide-body{scrollbar-width:thin}}
+
 </style>
 </head>
 <body>

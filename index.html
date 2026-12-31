@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f9ff">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b49b7">
 <meta name="description" content="SMA Dharma Pancasila Medan. Tumbuh dalam ilmu, unggul dalam karakter, dan siap melangkah ke masa depan.">
 <title>SMA Dharma Pancasila Medan | Beranda</title>
 <link id="schoolFavicon" rel="icon">
@@ -96,10 +96,79 @@ body{background:radial-gradient(ellipse at 8% 0%,#dceeff 0,transparent 33%),radi
 @media(max-width:600px){.wrap{width:calc(100% - 24px)}.topbar{padding:8px 0}.nav{border-radius:15px;min-height:58px}.brandmark{width:38px;height:38px}.brandcopy strong{font-size:11px}.brandcopy small{font-size:9px}.navactions .btn{padding:9px 12px;font-size:10px}.hero{margin-top:14px;gap:10px}.hero-copy{padding:29px 22px 27px;border-radius:22px}.hero h1{font-size:clamp(36px,10vw,46px);margin:18px 0 14px}.hero p{font-size:13px}.hero-actions{margin-top:21px}.hero-photo{height:285px;min-height:285px;border-radius:22px}.hero-photo-topline{top:11px;left:11px;padding:7px 10px;font-size:8px}.hero-stamp{right:11px;bottom:11px;padding:10px 12px;max-width:155px}.hero-stamp b{font-size:18px}.hero-stamp span{font-size:9px}.hero-slide-caption{left:10px;bottom:12px;max-width:52%;font-size:9px;padding:8px 10px}.hero-slide-ui{right:10px;top:10px}.hero-slide-ui button{width:29px;height:29px;font-size:15px}.section{padding-top:58px}.section-head h2{font-size:30px}.alumni-achievement{margin-top:16px;padding:23px 20px;border-radius:21px;gap:16px}.achievement-stat strong{font-size:66px}.achievement-copy h2{font-size:26px}.achievement-copy p{font-size:13px}.achievement-tags{gap:6px}.achievement-tags span{font-size:9px;padding:7px 9px}.approach{padding:8px;gap:0}.approach-photo,.approach-photo img{min-height:230px;height:230px}.approach-copy{padding:22px 17px}.learning{padding:8px;gap:0}.learning-copy{padding:22px 17px}.learning-photos{min-height:270px;grid-template-rows:160px 110px;padding:8px}.beyond-grid{grid-template-columns:1fr 1fr;gap:9px}.beyond-card{padding:14px;min-height:160px}.beyond-card h3{font-size:12px}.beyond-card p{font-size:11px}.gallery-viewport{border-radius:18px}.gallery-photo-frame{aspect-ratio:1.22/1}.gallery-slide figcaption{min-height:62px;padding:10px 12px;font-size:11px}.gallery-arrow{width:34px;height:34px;font-size:22px}.gallery-footer{align-items:flex-start;flex-direction:column}.cta{border-radius:21px}.cta-photo{min-height:230px}.cta-copy{padding:24px 19px}.contact{padding:21px}.footer{padding-bottom:24px;display:block}.footer-links{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.hero-progress-track span{animation:none;width:100%}.reveal{opacity:1;transform:none}}
 
+
+/* =========================================================
+   REDESAIN UTAMA 2026-12-31 • BLUE COMMERCE / SCHOOL EDITION
+   Visual language adapted from the supplied blue retail UI.
+   ========================================================= */
+:root{
+  --navy:#061b42;--navy-2:#092c68;--royal:#0b4db8;--royal-2:#1766d5;
+  --sky:#eaf3ff;--sky-2:#d9eaff;--yellow:#ffdc35;--ink:#12213a;
+  --muted:#66758a;--paper:#fff;--line:#e2eaf4;--shadow-soft:0 18px 46px rgba(12,48,99,.09);
+}
+html{scroll-padding-top:112px}
+body{background:linear-gradient(180deg,#edf4ff 0,#f7f9fc 410px,#f5f8fc 100%);color:var(--ink);font-family:'DM Sans',Manrope,system-ui,sans-serif}
+.wrap{width:min(1280px,calc(100% - 48px))}
+.topbar{position:sticky;top:0;z-index:50;padding:0 0 13px;background:linear-gradient(120deg,#0643a4,#0b55c4 62%,#073b91);box-shadow:0 10px 30px rgba(3,31,83,.16);backdrop-filter:blur(16px)}
+.utility-strip{height:34px;color:rgba(255,255,255,.88);font-size:10px;font-weight:700;letter-spacing:.025em}
+.utility-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.utility-inner b{padding:0 7px;color:#ffdf3a}.utility-dot{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#ffdf3a;box-shadow:0 0 0 4px rgba(255,223,58,.17);vertical-align:middle}
+.utility-right{color:#dceaff}
+.nav{min-height:68px;padding:10px 16px;background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:15px;box-shadow:0 9px 28px rgba(1,25,73,.16)}
+.brand{gap:11px}.brandmark{width:44px;height:44px;border-radius:11px;background:#fff;border:1px solid #e9eef5;color:var(--royal);box-shadow:none}.brandcopy strong{color:#0b2146;font-size:13px}.brandcopy small{color:#738198;font-size:10px}
+.navlinks{gap:clamp(12px,1.8vw,24px);font-size:11px;color:#34445f}.navlinks a{font-weight:800}.navlinks a:hover{color:var(--royal)}
+.btn{border:1px solid var(--royal);background:var(--royal);color:#fff;border-radius:10px;box-shadow:0 7px 17px rgba(11,77,184,.16);font-weight:800}
+.btn:hover{box-shadow:0 10px 22px rgba(11,77,184,.22)}.btn.yellow{background:var(--yellow);border-color:var(--yellow);color:#172440;box-shadow:0 7px 18px rgba(255,220,53,.24)}.btn.white{background:#fff;color:var(--navy);border-color:#dce6f3;box-shadow:none}
+.menu{color:var(--navy);border:1px solid #dce6f3;border-radius:10px}
+main.wrap{padding-bottom:10px}
+.hero{margin:21px auto 0;min-height:468px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:14px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.hero-copy{padding:clamp(34px,4.5vw,60px);border-radius:23px;background:radial-gradient(circle at 94% 3%,rgba(53,131,255,.34),transparent 27%),linear-gradient(145deg,#061735 0%,#08285c 58%,#0a3c89 100%);box-shadow:0 22px 52px rgba(4,27,70,.18)}
+.hero-copy:after{content:'DP';right:-15px;bottom:-83px;color:rgba(255,255,255,.04);font-size:220px}
+.hero .eyebrow{color:#ffdf43;background:rgba(255,220,53,.11);border-color:rgba(255,220,53,.26);letter-spacing:.14em}
+.hero h1{font-size:clamp(38px,4.25vw,60px);line-height:1.02;letter-spacing:-.065em;color:#fff}
+.hero p{max-width:485px;color:#dbe8ff;font-size:14px;line-height:1.8}
+.hero-actions{gap:10px;margin-top:26px}.hero-photo{height:100%;min-height:468px;margin:0;border-radius:23px;background:linear-gradient(145deg,#75b8f6,#d9edff);box-shadow:0 22px 52px rgba(20,81,153,.17)}
+.hero-photo img{object-fit:cover;transform:scale(1.01)}.hero-photo-topline{left:17px;top:17px;border-color:#ffffff68;background:rgba(5,32,78,.56);font-size:9px}
+.hero-stamp{right:18px;bottom:19px;border:0;border-radius:14px;background:#fff;color:#0a214b;padding:12px 15px;box-shadow:0 12px 32px rgba(1,24,61,.24)}.hero-stamp b{font:800 21px 'Manrope',sans-serif;color:var(--royal)}.hero-stamp span{color:#687992}
+.hero-floating-proof{position:absolute;z-index:4;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;max-width:min(58%,310px);padding:11px 14px;border:1px solid rgba(255,255,255,.55);border-radius:13px;background:rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(2,23,56,.18);color:#132b52}
+.proof-icon{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:9px;background:#fff3b7;color:#a87500;font-size:17px}.hero-floating-proof b{display:block;font-size:10px;line-height:1.3}.hero-floating-proof small{display:block;margin-top:3px;color:#718097;font-size:9px;line-height:1.35}
+.hero-slide-caption{left:18px;bottom:80px;max-width:min(55%,370px);background:rgba(5,27,66,.76);border-color:#ffffff55;border-radius:11px}
+.hero-slide-ui{right:16px;top:16px;background:rgba(5,27,66,.55);border-color:#ffffff55}.hero-slide-ui button{color:#0b3e91}.hero-slide-dots button.active{background:var(--yellow)}
+.quick-categories{margin:25px 0 4px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.quick-heading{display:grid;gap:7px}.quick-heading .eyebrow{color:var(--royal);font-size:9px}.quick-heading strong{font:800 16px/1.22 'Manrope',sans-serif;color:#10234a;letter-spacing:-.03em}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick-card{min-width:0;display:flex;align-items:center;gap:10px;padding:12px 11px;border:1px solid #e3ebf5;border-radius:13px;background:#fff;box-shadow:0 7px 20px rgba(18,56,104,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.quick-card:hover{transform:translateY(-3px);border-color:#a9c9f3;box-shadow:0 13px 24px rgba(18,56,104,.09)}
+.quick-icon{width:35px;height:35px;flex:none;display:grid;place-items:center;border-radius:10px;background:#edf4ff;color:var(--royal);font-size:18px;font-weight:900}
+.quick-card:nth-child(2) .quick-icon{background:#fff6d3;color:#9a7400}.quick-card:nth-child(3) .quick-icon{background:#e5f7f4;color:#168176}.quick-card:nth-child(4) .quick-icon{background:#f0eaff;color:#7656bd}
+.quick-card span:nth-child(2){min-width:0;flex:1}.quick-card b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#172b4d;font-size:10px}.quick-card small{display:block;margin-top:3px;color:#7c899c;font-size:8px;line-height:1.3}.quick-card>i{color:#91a2b8;font-style:normal;font-size:13px}
+.alumni-achievement{margin:29px 0 4px;padding:clamp(24px,3.5vw,40px);border:1px solid #d8e7fa;border-radius:22px;background:linear-gradient(112deg,#e8f2ff 0%,#fff 58%,#f6f9ff 100%);box-shadow:0 14px 38px rgba(14,61,124,.07)}
+.alumni-achievement:after{border-color:rgba(18,91,194,.08)}.achievement-overline{color:#2165b7}.achievement-stat{border-right-color:#cfdef0}.achievement-stat strong{color:#0b4db8}.achievement-stat>span:nth-of-type(2){color:#596c87}.achievement-copy h2{color:#10264e}.achievement-copy p{color:#66768e}.achievement-tags span{border-color:#dce8f5;color:#25568e;background:#fff}
+.section{padding:74px 0 0}.section-head{max-width:780px;margin-bottom:22px}.section-head .eyebrow{background:#eaf3ff;border:1px solid #d8e8fb;color:#0c58b9}.section-head h2{color:#10264a;letter-spacing:-.055em}.section-head p{color:#718096}
+.frame{border:1px solid #e2eaf4;border-radius:21px;background:#fff;box-shadow:0 14px 38px rgba(13,48,96,.065)}
+.approach{padding:12px;gap:18px}.approach-photo{border-radius:15px;background:#e9f2fb}.approach-copy h3,.learning-copy h2{color:#102b58}.approach-copy p,.learning-copy p{color:#6c7a90}
+.approach-copy .eyebrow,.learning-copy .eyebrow{background:#edf4ff;color:#165db8}
+.pillar{border-radius:10px}.pillar:nth-child(5n+1){background:#eaf2ff;color:#1757a1}.pillar:nth-child(5n+2){background:#fff5d9;color:#896700}.pillar:nth-child(5n+3){background:#e6f7f5;color:#126e68}.pillar:nth-child(5n+4){background:#edf1ff;color:#445eb1}.pillar:nth-child(5n+5){background:#f6efff;color:#7652a8}
+.learning{padding:12px;gap:10px}.learning-copy h2{font-size:clamp(27px,3vw,37px)}.program-item{border:1px solid #e3edf8;background:#edf5ff;color:#174f91}.program-item:nth-child(2){background:#fff7dc;color:#866200}.program-item:nth-child(3){background:#e7f8f5;color:#176b63}.program-item:nth-child(4){background:#f1ecff;color:#6d54a5}
+.photo-card{background:#eaf2fb}.photo-tag{color:#143968!important;background:#fff!important}
+.beyond-card{border-color:#e1eaf4;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(18,52,99,.045)}.beyond-icon{background:#eaf3ff!important;color:#165bb5!important}
+.gallery-viewport{border:1px solid #dce7f5;border-radius:21px;background:#eaf2fb;box-shadow:0 15px 38px rgba(14,56,114,.09)}.gallery-photo-frame{background:#e7f0fb}.gallery-slide figcaption{background:linear-gradient(100deg,rgba(5,28,68,.96),rgba(10,67,150,.92));color:#fff;line-height:1.5}.gallery-arrow{background:rgba(7,45,104,.82);border-color:#ffffffaa}.gallery-dots button.active{background:#ffdc35}.gallery-hint{color:#718198}
+.alumni-teaser{background:linear-gradient(120deg,#071b43,#0d4ba9);border:0;border-radius:22px;box-shadow:0 18px 42px rgba(4,35,89,.18)}.alumni-teaser .eyebrow{background:rgba(255,220,53,.13);border:1px solid rgba(255,220,53,.25);color:#ffdf43}.alumni-teaser h2{color:#fff}.alumni-teaser p{color:#d9e7ff}.alumni-teaser .btn.white{background:rgba(255,255,255,.97);color:#0a2b64}
+.cta{border-radius:21px;background:#fff;border:1px solid #e0eaf4;box-shadow:0 14px 36px rgba(15,51,97,.06)}.cta-copy h2{color:#102a53}.cta-copy p{color:#6b7b91}.cta-copy .eyebrow{background:#edf4ff;color:#165db8}.social-link{border-color:#dce7f5;color:#174f94;background:#f9fbff}.social-link:hover{background:#0b4db8;border-color:#0b4db8;color:#fff}
+.contact{background:linear-gradient(130deg,#071b43,#0b3f91);border:0;box-shadow:0 18px 42px rgba(4,35,89,.15)}.contact h2{color:#fff}.contact p,.contact-list{color:#d7e5fb}.contact-list strong{color:#9db9e1}.contact-list a{color:#fff}.contact .eyebrow{color:#ffdf43}
+.footer{color:#75839a;border-top:1px solid #e1eaf4}.footer strong{color:#102b58}.footer a:hover{color:#0b4db8}
+.notice{background:#fff8dc;border-color:#f3df94;color:#715600}
+@media(max-width:1050px){.quick-categories{grid-template-columns:1fr}.quick-heading{display:flex;align-items:center;gap:13px}.quick-heading strong{font-size:14px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.topbar{padding-bottom:10px}.hero{grid-template-columns:1fr;gap:12px}.hero-copy{padding:36px 32px}.hero-photo{height:390px;min-height:390px}.quick-categories{margin-top:20px}.section{padding-top:66px}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.utility-strip{height:30px;font-size:8px}.utility-right{display:none}.topbar{padding-bottom:8px}.nav{min-height:58px;padding:8px 10px;border-radius:12px}.brandmark{width:38px;height:38px}.brandcopy strong{font-size:11px}.brandcopy small{font-size:8px}.navactions .btn{padding:9px 11px;font-size:9px}.hero{margin-top:14px;gap:10px}.hero-copy{padding:28px 21px;border-radius:18px}.hero h1{font-size:clamp(34px,9.6vw,44px)}.hero p{font-size:12px}.hero-photo{height:275px;min-height:275px;border-radius:18px}.hero-photo-topline{font-size:7px;left:10px;top:10px;padding:7px 9px}.hero-floating-proof{left:10px;bottom:10px;padding:8px 10px;max-width:58%;gap:7px}.proof-icon{width:26px;height:26px}.hero-floating-proof b{font-size:8px}.hero-floating-proof small{font-size:7px}.hero-stamp{right:10px;bottom:10px;padding:9px 10px;max-width:130px}.hero-stamp b{font-size:15px}.hero-stamp span{font-size:8px}.hero-slide-caption{bottom:63px;left:10px;max-width:55%;font-size:8px;padding:7px 9px}.hero-slide-ui{top:9px;right:9px;padding:5px}.hero-slide-ui button{width:27px;height:27px}.quick-categories{margin-top:17px}.quick-heading{align-items:flex-start;flex-direction:column;gap:4px}.quick-grid{gap:7px}.quick-card{padding:9px 8px;gap:7px;border-radius:10px}.quick-icon{width:29px;height:29px;font-size:15px}.quick-card b{font-size:9px}.quick-card small{font-size:7px}.quick-card>i{display:none}.alumni-achievement{margin-top:18px;padding:20px 17px;border-radius:17px}.achievement-stat strong{font-size:60px}.achievement-copy h2{font-size:24px}.achievement-copy p{font-size:12px}.section{padding-top:54px}.section-head h2{font-size:29px}.approach,.learning{padding:8px;border-radius:17px}.approach-photo,.approach-photo img{min-height:220px;height:220px}.approach-copy{padding:19px 14px}.learning-copy{padding:20px 15px}.learning-photos{min-height:260px;grid-template-rows:155px 105px;padding:8px}.beyond-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.beyond-card{padding:13px;min-height:155px}.gallery-viewport{border-radius:16px}.gallery-photo-frame{aspect-ratio:1.25/1}.gallery-slide figcaption{font-size:10px;padding:10px 12px}.cta{grid-template-columns:1fr;border-radius:17px}.cta-photo{min-height:220px}.cta-copy{padding:21px 16px}.contact{padding:19px;border-radius:17px}.alumni-teaser{padding:22px 18px;border-radius:17px}.footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.quick-card,.hero-photo img,.beyond-card{transition:none!important}.hero-progress-track span{animation:none!important;width:100%}}
+
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav">
+<header class="topbar">
+  <div class="utility-strip"><div class="wrap utility-inner"><span><i class="utility-dot"></i> SMA Dharma Pancasila Medan <b>•</b> Medan, Sumatera Utara</span><span class="utility-right">Pendidikan • Karakter • Prestasi</span></div></div>
+  <div class="wrap nav">
   <a class="brand" href="#beranda"><span class="brandmark" id="brandmark"><b id="brandLetters">DP</b><img id="schoolLogo" alt="Logo sekolah" hidden></span><span class="brandcopy"><strong id="brandName">SMA Dharma Pancasila Medan</strong><small id="brandSubtitle">Jl. Dr. Mansyur No. 71-C, Medan Selayang</small></span></a>
   <nav class="navlinks" id="navLinks"><a href="#profil">Tentang</a><a href="#pembelajaran">Pembelajaran</a><a href="#keunggulan">Keunggulan</a><a href="./jejak-alumni.html">Jejak Alumni</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a></nav>
   <div class="navactions"><a class="btn" id="loginBtn" href="#konfigurasi">Masuk SIAKAD <span>↗</span></a><button class="menu" id="menuToggle" type="button" aria-label="Buka menu">☰</button></div>
@@ -108,7 +177,18 @@ body{background:radial-gradient(ellipse at 8% 0%,#dceeff 0,transparent 33%),radi
   <div id="konfigurasi"><div id="configError" class="notice"></div></div><div id="loadNotice" class="notice">Konten terbaru belum dapat dimuat dari server. Informasi dasar sekolah tetap ditampilkan.</div>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">SMA DHARMA PANCASILA MEDAN</div><h1 id="heroTitle">Tumbuh dengan karakter. Melangkah dengan prestasi.</h1><p id="heroDesc">Tempat setiap potensi dirawat, rasa ingin tahu dikembangkan, dan generasi masa depan dipersiapkan dengan ilmu serta nilai-nilai Pancasila.</p><div class="hero-actions"><a class="btn yellow" href="#profil">Jelajahi sekolah <span>↗</span></a><a class="btn white" id="heroLogin" href="#konfigurasi">Masuk SIAKAD</a></div></div>
-    <div class="hero-photo" id="heroPhotoWrap"><div class="hero-photo-topline"><span class="hero-live-dot"></span><span>KEHIDUPAN SEKOLAH</span><span class="hero-photo-topline-sep">•</span><span>MEDAN</span></div><img id="heroPhoto" alt="Lingkungan SMA Dharma Pancasila Medan" hidden><div class="hero-stamp"><b id="heroStampNpsn">NPSN 10210717</b><span id="heroStampText">Medan • Sumatera Utara</span></div><div class="hero-slide-caption" id="heroSlideCaption" hidden></div><div class="hero-slide-ui" id="heroSlideUi" hidden><button type="button" aria-label="Foto sebelumnya" onclick="window.__schoolSlidePrev()">‹</button><div class="hero-slide-dots" id="heroSlideDots"></div><button type="button" aria-label="Foto berikutnya" onclick="window.__schoolSlideNext()">›</button></div><div class="hero-progress-track"><span id="heroProgress"></span></div></div>
+    <div class="hero-photo" id="heroPhotoWrap"><div class="hero-photo-topline"><span class="hero-live-dot"></span><span>KEHIDUPAN SEKOLAH</span><span class="hero-photo-topline-sep">•</span><span>MEDAN</span></div><img id="heroPhoto" alt="Lingkungan SMA Dharma Pancasila Medan" hidden><div class="hero-stamp"><b id="heroStampNpsn">NPSN 10210717</b><span id="heroStampText">Medan • Sumatera Utara</span></div>
+      <div class="hero-floating-proof"><span class="proof-icon">✦</span><span><b>Berkarakter & berprestasi</b><small>Belajar, tumbuh, dan berkarya bersama</small></span></div><div class="hero-slide-caption" id="heroSlideCaption" hidden></div><div class="hero-slide-ui" id="heroSlideUi" hidden><button type="button" aria-label="Foto sebelumnya" onclick="window.__schoolSlidePrev()">‹</button><div class="hero-slide-dots" id="heroSlideDots"></div><button type="button" aria-label="Foto berikutnya" onclick="window.__schoolSlideNext()">›</button></div><div class="hero-progress-track"><span id="heroProgress"></span></div></div>
+  </section>
+
+  <section class="quick-categories" aria-label="Jelajahi layanan dan informasi sekolah">
+    <div class="quick-heading"><span class="eyebrow">Jelajahi sekolah</span><strong>Temukan yang ingin Anda ketahui</strong></div>
+    <div class="quick-grid">
+      <a class="quick-card" href="#profil"><span class="quick-icon">⌂</span><span><b>Profil Sekolah</b><small>Kenali lingkungan dan identitas</small></span><i>↗</i></a>
+      <a class="quick-card" href="#pembelajaran"><span class="quick-icon">✦</span><span><b>Program Belajar</b><small>Eksplorasi potensi peserta didik</small></span><i>↗</i></a>
+      <a class="quick-card" href="#galeri"><span class="quick-icon">▧</span><span><b>Galeri Kegiatan</b><small>Lihat momen kehidupan sekolah</small></span><i>↗</i></a>
+      <a class="quick-card" href="./jejak-alumni.html"><span class="quick-icon">◎</span><span><b>Jejak Alumni</b><small>Inspirasi lintas angkatan</small></span><i>↗</i></a>
+    </div>
   </section>
 
   <section class="alumni-achievement reveal" aria-labelledby="achievementTitle">
