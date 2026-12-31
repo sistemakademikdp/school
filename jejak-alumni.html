@@ -115,7 +115,7 @@ body{background:linear-gradient(180deg,#eaf2ff 0,#f6f9fd 340px,#f4f7fb 100%);col
     const current=chosen.filter(x=>x.current);
     const ordered=current.length?current.slice(0,2):chosen.slice(-2);
     if(!ordered.length)return '<div class="profile-overview-item"><span>Informasi pekerjaan belum dibagikan.</span></div>';
-    return ordered.map(x=>'<div class="profile-overview-item"><b>'+esc(x.position||x.activity||'Pekerjaan')+'</b><span>'+esc(x.employer||'')+(x.field?' · '+esc(x.field):'')+'</span></div>').join('');
+    return ordered.map(x=>'<div class="profile-overview-item"><b>'+esc(x.position||x.activity||'Pekerjaan')+'</b><span>'+esc(x.employer||'')+'</span></div>').join('');
   }
   function safePhotoUrl(v){try{const u=new URL(String(v||''));return u.protocol==='https:'?u.href:''}catch(e){return ''}}
   function stopSliderIntervals(){sliderIntervals.forEach(function(id){window.clearInterval(id)});sliderIntervals=[];}
